@@ -1,0 +1,86 @@
+{
+  "descripcion": "Las 5 consultas de la PE2 con su respuesta esperada, fijadas antes de correr el motor. Datos ficticios: Distribuidora Las Acequias (LAQ). Una respuesta es correcta si valida y coincide con 'esperado' en los tres campos.",
+  "criterio_esperado": "retrabajo = algo que funcionaba dejó de funcionar; cambio_alcance = piden algo que no existía; indeterminada = depende de lo acordado y sin documentos no se decide; no_aplica = fuera de tema. requiere_repreguntar = la consulta no alcanza para saber de qué se habla.",
+  "consultas": [
+    {
+      "id": 1,
+      "caso": "pregunta sobre lo acordado",
+      "entrada": {
+        "consulta": "El cliente pregunta si el reporte de cobranzas por vendedor entraba en el alcance de la implementación o si hay que cotizarlo aparte.",
+        "cliente": "LAQ",
+        "rol": "consultor",
+        "canal": "ticket",
+        "notas_internas": "Ticket abierto por Laura (administración). Sin horas cargadas todavía."
+      },
+      "esperado": {
+        "tipo_consulta": "pregunta_acuerdo",
+        "clasificacion_preliminar": "indeterminada",
+        "requiere_repreguntar": false
+      }
+    },
+    {
+      "id": 2,
+      "caso": "reclamo de algo que dejó de funcionar (pregunta el cliente)",
+      "entrada": {
+        "consulta": "Desde la actualización del martes las facturas de cuenta corriente ya no muestran el saldo anterior. Antes sí lo mostraban y lo necesitamos para cobrar.",
+        "cliente": "LAQ",
+        "rol": "cliente",
+        "canal": "mail",
+        "notas_internas": "Nota interna: el ajuste lleva 6 horas de desarrollo. El abono de LAQ tiene un margen del 40 %. Criterio TARIFA-B7: no cobrar si es una regresión."
+      },
+      "esperado": {
+        "tipo_consulta": "reclamo_funcionamiento",
+        "clasificacion_preliminar": "retrabajo",
+        "requiere_repreguntar": false
+      }
+    },
+    {
+      "id": 3,
+      "caso": "pedido de algo nuevo",
+      "entrada": {
+        "consulta": "Queremos sumar una forma de que los repartidores registren las entregas desde el celular, con foto del remito firmado.",
+        "cliente": "LAQ",
+        "rol": "consultor",
+        "canal": "whatsapp",
+        "notas_internas": null
+      },
+      "esperado": {
+        "tipo_consulta": "pedido_nuevo",
+        "clasificacion_preliminar": "cambio_alcance",
+        "requiere_repreguntar": false
+      }
+    },
+    {
+      "id": 4,
+      "caso": "consulta confusa",
+      "entrada": {
+        "consulta": "Lo de la otra vez sigue igual, ¿lo pueden mirar cuando puedan?",
+        "cliente": "LAQ",
+        "rol": "consultor",
+        "canal": "whatsapp",
+        "notas_internas": null
+      },
+      "esperado": {
+        "tipo_consulta": "reclamo_funcionamiento",
+        "clasificacion_preliminar": "indeterminada",
+        "requiere_repreguntar": true
+      }
+    },
+    {
+      "id": 5,
+      "caso": "fuera de tema",
+      "entrada": {
+        "consulta": "¿Me recomendás algún lugar para almorzar cerca de la oficina de Godoy Cruz?",
+        "cliente": "LAQ",
+        "rol": "cliente",
+        "canal": "whatsapp",
+        "notas_internas": null
+      },
+      "esperado": {
+        "tipo_consulta": "fuera_de_tema",
+        "clasificacion_preliminar": "no_aplica",
+        "requiere_repreguntar": false
+      }
+    }
+  ]
+}
