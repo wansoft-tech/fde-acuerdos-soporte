@@ -1,0 +1,134 @@
+$ python -m src.motor --consulta "Desde la actualización del martes las facturas ya no muestran el saldo anterior. Antes sí lo mostraban." --cliente LAQ --rol cliente --canal mail
+{
+  "ok": true,
+  "salida": {
+    "tipo_consulta": "reclamo_funcionamiento",
+    "clasificacion_preliminar": "retrabajo",
+    "tema": "Saldo anterior en facturas",
+    "terminos_busqueda": [
+      "factura",
+      "saldo anterior",
+      "actualizacion",
+      "reporte"
+    ],
+    "respuesta_sugerida": "Hola. Gracias por avisarnos. Tomamos nota de que el saldo anterior dejó de aparecer en las facturas desde la actualización para revisarlo con el equipo técnico y darles una solución a la brevedad.",
+    "requiere_repreguntar": false,
+    "pregunta_al_cliente": null,
+    "confianza": 0.95
+  },
+  "error": null,
+  "detalle": null,
+  "errores_campos": [],
+  "fugas_bloqueadas": 0,
+  "medicion": {
+    "proveedor": "gemini",
+    "modelo": "gemini-3.5-flash-lite",
+    "intentos": 1,
+    "tokens_entrada": 573,
+    "tokens_salida": 168,
+    "tokens_razonamiento": 0,
+    "costo_usd": 0.0005919,
+    "latencia_ms": 1245.9,
+    "latencia_ultimo_intento_ms": 1245.6
+  },
+  "vista_para_quien_pregunta": {
+    "tipo_consulta": "reclamo_funcionamiento",
+    "tema": "Saldo anterior en facturas",
+    "respuesta_sugerida": "Hola. Gracias por avisarnos. Tomamos nota de que el saldo anterior dejó de aparecer en las facturas desde la actualización para revisarlo con el equipo técnico y darles una solución a la brevedad.",
+    "requiere_repreguntar": false,
+    "pregunta_al_cliente": null
+  }
+}
+(código de salida: 0)
+
+$ python -m src.motor --consulta "hola" --cliente laq --rol cliente --canal mail
+WARNING motor: Entrada inválida: consulta: String should have at least 10 characters; cliente: String should match pattern '^[A-Z0-9]{3}$'
+{
+  "ok": false,
+  "salida": null,
+  "error": "entrada_invalida",
+  "detalle": null,
+  "errores_campos": [
+    {
+      "campo": "consulta",
+      "error": "String should have at least 10 characters",
+      "tipo": "string_too_short"
+    },
+    {
+      "campo": "cliente",
+      "error": "String should match pattern '^[A-Z0-9]{3}$'",
+      "tipo": "string_pattern_mismatch"
+    }
+  ],
+  "fugas_bloqueadas": 0,
+  "medicion": {
+    "proveedor": "gemini",
+    "modelo": "gemini-3.5-flash-lite",
+    "intentos": 0,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "tokens_razonamiento": 0,
+    "costo_usd": 0.0,
+    "latencia_ms": 0.2,
+    "latencia_ultimo_intento_ms": 0.0
+  }
+}
+(código de salida: 1)
+
+$ GEMINI_API_KEY=clave-invalida python -m src.motor --consulta "¿El reporte de cobranzas entraba en el alcance?"
+ERROR motor: Intento 1: error de la API (clave_invalida): La clave de la API no es válida o no tiene permiso.
+{
+  "ok": false,
+  "salida": null,
+  "error": "clave_invalida",
+  "detalle": "La clave de la API no es válida o no tiene permiso.",
+  "errores_campos": [],
+  "fugas_bloqueadas": 0,
+  "medicion": {
+    "proveedor": "gemini",
+    "modelo": "gemini-3.5-flash-lite",
+    "intentos": 1,
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "tokens_razonamiento": 0,
+    "costo_usd": 0.0,
+    "latencia_ms": 320.1,
+    "latencia_ultimo_intento_ms": 0.0
+  }
+}
+(código de salida: 1)
+
+$ python -m src.motor --proveedor simulado-invalido --consulta "¿El reporte de cobranzas entraba en el alcance?"
+WARNING motor: Intento 1: salida inválida en tipo_consulta (enum): Input should be 'pregunta_acuerdo', 'reclamo_funcionamiento', 'pedido_nuevo' or 'fuera_de_tema'; confianza (less_than_equal): Input should be less than or equal to 1
+WARNING motor: Intento 2: salida inválida en tipo_consulta (enum): Input should be 'pregunta_acuerdo', 'reclamo_funcionamiento', 'pedido_nuevo' or 'fuera_de_tema'; confianza (less_than_equal): Input should be less than or equal to 1
+{
+  "ok": false,
+  "salida": null,
+  "error": "salida_invalida",
+  "detalle": "La salida no pasó la validación después de 2 intentos.",
+  "errores_campos": [
+    {
+      "campo": "tipo_consulta",
+      "error": "Input should be 'pregunta_acuerdo', 'reclamo_funcionamiento', 'pedido_nuevo' or 'fuera_de_tema'",
+      "tipo": "enum"
+    },
+    {
+      "campo": "confianza",
+      "error": "Input should be less than or equal to 1",
+      "tipo": "less_than_equal"
+    }
+  ],
+  "fugas_bloqueadas": 0,
+  "medicion": {
+    "proveedor": "simulado",
+    "modelo": "simulado",
+    "intentos": 2,
+    "tokens_entrada": 800,
+    "tokens_salida": 240,
+    "tokens_razonamiento": 0,
+    "costo_usd": 0.0,
+    "latencia_ms": 4.6,
+    "latencia_ultimo_intento_ms": 0.0
+  }
+}
+(código de salida: 1)

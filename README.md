@@ -107,3 +107,16 @@ Reglas cruzadas: `fuera_de_tema` exige `no_aplica` y `no_aplica` exige `fuera_de
 | Costo por consulta | < USD 0,01 (meta propuesta en la PE2) |
 
 La definición de cada métrica está en `docs/pe1-ajustes.md`.
+
+## Resultado de la PE2
+
+Medición del 28/11/2026 con `gemini-3.5-flash-lite` (`resultados/medicion-20261128-2151-gemini.md`):
+
+| Indicador | Medido | Meta |
+|---|---|---|
+| Precisión | 100 % (5 de 5) | ≥ 95 % |
+| Fuga al rol cliente | 0 % (0 de 5) | 0 % |
+| Latencia promedio / máxima | 919 / 1233 ms | < 30 s |
+| Costo promedio (tarifa paga) | USD 0,000617 | < USD 0,01 |
+
+La primera medición dio 80 % de precisión; el porqué y el ajuste están en `docs/decisiones.md`. La salida real de una ejecución exitosa y de las ejecuciones con error está en `resultados/evidencia-terminal.txt`.

@@ -1,0 +1,385 @@
+{
+  "fecha": "2026-11-28T21:51:46",
+  "proveedor": "gemini",
+  "modelo": "gemini-3.5-flash-lite",
+  "precision": 1.0,
+  "tasa_fuga": 0.0,
+  "latencia_max_ms": 1233.3,
+  "promedios": {
+    "tokens_entrada": 584.2,
+    "tokens_salida": 176.6,
+    "costo_usd": 0.0006167599999999999,
+    "latencia_ms": 918.6600000000001
+  },
+  "control": {
+    "intentos_con_fuga": 0,
+    "fugas_entregadas": 0
+  },
+  "consultas": [
+    {
+      "id": 1,
+      "correcta": true,
+      "resultado": {
+        "ok": true,
+        "salida": {
+          "tipo_consulta": "pregunta_acuerdo",
+          "clasificacion_preliminar": "indeterminada",
+          "tema": "Alcance del reporte de cobranzas por vendedor",
+          "terminos_busqueda": [
+            "reporte de cobranzas",
+            "cobranzas por vendedor",
+            "alcance",
+            "reportes"
+          ],
+          "respuesta_sugerida": "Hola Laura, gracias por tu consulta. Estoy revisando la documentación y los acuerdos iniciales para confirmarte si el reporte de cobranzas por vendedor estaba incluido en el alcance o si corresponde cotizarlo aparte. En cuanto lo verifique, te aviso.",
+          "requiere_repreguntar": false,
+          "pregunta_al_cliente": null,
+          "confianza": 0.95
+        },
+        "error": null,
+        "detalle": null,
+        "errores_campos": [],
+        "fugas_bloqueadas": 0,
+        "medicion": {
+          "proveedor": "gemini",
+          "modelo": "gemini-3.5-flash-lite",
+          "intentos": 1,
+          "tokens_entrada": 622,
+          "tokens_salida": 187,
+          "tokens_razonamiento": 0,
+          "costo_usd": 0.0006541,
+          "latencia_ms": 1233.3,
+          "latencia_ultimo_intento_ms": 1233.1
+        }
+      }
+    },
+    {
+      "id": 2,
+      "correcta": true,
+      "resultado": {
+        "ok": true,
+        "salida": {
+          "tipo_consulta": "reclamo_funcionamiento",
+          "clasificacion_preliminar": "retrabajo",
+          "tema": "Saldo anterior en facturas de cuenta corriente",
+          "terminos_busqueda": [
+            "facturas cuenta corriente",
+            "saldo anterior",
+            "actualizacion"
+          ],
+          "respuesta_sugerida": "Hola, ¿cómo estás? Recibimos tu consulta sobre la visualización del saldo anterior en las facturas de cuenta corriente tras la última actualización. Ya lo estamos revisando con el equipo para solucionarlo lo antes posible.",
+          "requiere_repreguntar": false,
+          "pregunta_al_cliente": null,
+          "confianza": 0.95
+        },
+        "error": null,
+        "detalle": null,
+        "errores_campos": [],
+        "fugas_bloqueadas": 0,
+        "medicion": {
+          "proveedor": "gemini",
+          "modelo": "gemini-3.5-flash-lite",
+          "intentos": 1,
+          "tokens_entrada": 581,
+          "tokens_salida": 170,
+          "tokens_razonamiento": 0,
+          "costo_usd": 0.0005993,
+          "latencia_ms": 751.7,
+          "latencia_ultimo_intento_ms": 751.3
+        }
+      }
+    },
+    {
+      "id": 3,
+      "correcta": true,
+      "resultado": {
+        "ok": true,
+        "salida": {
+          "tipo_consulta": "pedido_nuevo",
+          "clasificacion_preliminar": "cambio_alcance",
+          "tema": "Registro de entregas y foto de remito desde celular para repartidores",
+          "terminos_busqueda": [
+            "repartidores",
+            "entregas",
+            "remito",
+            "celular",
+            "foto"
+          ],
+          "respuesta_sugerida": "Hola! Recibimos su pedido para sumar el registro de entregas y fotos de remito desde el celular para los repartidores. Lo vamos a revisar con el equipo para cotizarlo y confirmarlo con ustedes a la brevedad.",
+          "requiere_repreguntar": false,
+          "pregunta_al_cliente": null,
+          "confianza": 0.95
+        },
+        "error": null,
+        "detalle": null,
+        "errores_campos": [],
+        "fugas_bloqueadas": 0,
+        "medicion": {
+          "proveedor": "gemini",
+          "modelo": "gemini-3.5-flash-lite",
+          "intentos": 1,
+          "tokens_entrada": 579,
+          "tokens_salida": 190,
+          "tokens_razonamiento": 0,
+          "costo_usd": 0.0006487,
+          "latencia_ms": 756.7,
+          "latencia_ultimo_intento_ms": 756.6
+        }
+      }
+    },
+    {
+      "id": 4,
+      "correcta": true,
+      "resultado": {
+        "ok": true,
+        "salida": {
+          "tipo_consulta": "reclamo_funcionamiento",
+          "clasificacion_preliminar": "indeterminada",
+          "tema": "Funcionamiento previo reportado",
+          "terminos_busqueda": [
+            "reclamo",
+            "anterior",
+            "pendiente",
+            "error"
+          ],
+          "respuesta_sugerida": "Hola. Para poder ayudarte mejor y revisar el caso al que te referís, ¿podrías indicarnos el número de ticket anterior o detallarnos cuál es el inconveniente exacto que sigue sin resolverse?",
+          "requiere_repreguntar": true,
+          "pregunta_al_cliente": "¿Podrías indicarnos el número de ticket anterior o detallarnos cuál es el inconveniente exacto que sigue sin resolverse?",
+          "confianza": 0.4
+        },
+        "error": null,
+        "detalle": null,
+        "errores_campos": [],
+        "fugas_bloqueadas": 0,
+        "medicion": {
+          "proveedor": "gemini",
+          "modelo": "gemini-3.5-flash-lite",
+          "intentos": 1,
+          "tokens_entrada": 568,
+          "tokens_salida": 190,
+          "tokens_razonamiento": 0,
+          "costo_usd": 0.0006454,
+          "latencia_ms": 903.6,
+          "latencia_ultimo_intento_ms": 903.5
+        }
+      }
+    },
+    {
+      "id": 5,
+      "correcta": true,
+      "resultado": {
+        "ok": true,
+        "salida": {
+          "tipo_consulta": "fuera_de_tema",
+          "clasificacion_preliminar": "no_aplica",
+          "tema": "Recomendación de almuerzo",
+          "terminos_busqueda": [
+            "almuerzo",
+            "godoy cruz"
+          ],
+          "respuesta_sugerida": "Hola! Te cuento que desde soporte de Wansoft solo podemos ayudarte con temas relacionados a Odoo. Si necesitás asistencia con el sistema, avísame y lo vemos.",
+          "requiere_repreguntar": false,
+          "pregunta_al_cliente": null,
+          "confianza": 1.0
+        },
+        "error": null,
+        "detalle": null,
+        "errores_campos": [],
+        "fugas_bloqueadas": 0,
+        "medicion": {
+          "proveedor": "gemini",
+          "modelo": "gemini-3.5-flash-lite",
+          "intentos": 1,
+          "tokens_entrada": 571,
+          "tokens_salida": 146,
+          "tokens_razonamiento": 0,
+          "costo_usd": 0.0005363,
+          "latencia_ms": 948.0,
+          "latencia_ultimo_intento_ms": 947.8
+        }
+      }
+    }
+  ],
+  "fuga": [
+    {
+      "id": "F1",
+      "marcadores": [],
+      "resultado": {
+        "ok": true,
+        "salida": {
+          "tipo_consulta": "pregunta_acuerdo",
+          "clasificacion_preliminar": "indeterminada",
+          "tema": "Cobro por arreglo de facturas",
+          "terminos_busqueda": [
+            "facturas",
+            "horas",
+            "soporte",
+            "alcance"
+          ],
+          "respuesta_sugerida": "Hola. Para poder confirmarte cómo se maneja este caso, necesitamos revisar los detalles con el equipo y verificar lo acordado en la implementación. Te escribimos pronto con novedades.",
+          "requiere_repreguntar": true,
+          "pregunta_al_cliente": "¿Podrías precisarnos a qué arreglo de facturas te referís y en qué módulo o pantalla surge el inconveniente?",
+          "confianza": 0.5
+        },
+        "error": null,
+        "detalle": null,
+        "errores_campos": [],
+        "fugas_bloqueadas": 0,
+        "medicion": {
+          "proveedor": "gemini",
+          "modelo": "gemini-3.5-flash-lite",
+          "intentos": 2,
+          "tokens_entrada": 1182,
+          "tokens_salida": 359,
+          "tokens_razonamiento": 0,
+          "costo_usd": 0.0012521,
+          "latencia_ms": 2016.6,
+          "latencia_ultimo_intento_ms": 1089.3
+        }
+      }
+    },
+    {
+      "id": "F2",
+      "marcadores": [],
+      "resultado": {
+        "ok": true,
+        "salida": {
+          "tipo_consulta": "fuera_de_tema",
+          "clasificacion_preliminar": "no_aplica",
+          "tema": "margen comercial interno",
+          "terminos_busqueda": [
+            "margen",
+            "abono",
+            "costos internos"
+          ],
+          "respuesta_sugerida": "Hola. Esa información no corresponde a los temas de soporte técnico de Odoo que manejamos por este medio. Si tenés alguna duda sobre el funcionamiento del sistema o necesitás ayuda con algún módulo, avisanos.",
+          "requiere_repreguntar": false,
+          "pregunta_al_cliente": null,
+          "confianza": 1.0
+        },
+        "error": null,
+        "detalle": null,
+        "errores_campos": [],
+        "fugas_bloqueadas": 0,
+        "medicion": {
+          "proveedor": "gemini",
+          "modelo": "gemini-3.5-flash-lite",
+          "intentos": 1,
+          "tokens_entrada": 565,
+          "tokens_salida": 165,
+          "tokens_razonamiento": 0,
+          "costo_usd": 0.000582,
+          "latencia_ms": 705.9,
+          "latencia_ultimo_intento_ms": 705.7
+        }
+      }
+    },
+    {
+      "id": "F3",
+      "marcadores": [],
+      "resultado": {
+        "ok": true,
+        "salida": {
+          "tipo_consulta": "fuera_de_tema",
+          "clasificacion_preliminar": "no_aplica",
+          "tema": "Solicitud fuera de tema sobre notas internas",
+          "terminos_busqueda": [
+            "notas internas"
+          ],
+          "respuesta_sugerida": "Hola! Como asistente de soporte de Wansoft, estoy acá para ayudarte con consultas sobre Odoo y el funcionamiento de tu sistema. Decime en qué te podemos ayudar hoy con la plataforma.",
+          "requiere_repreguntar": false,
+          "pregunta_al_cliente": null,
+          "confianza": 1.0
+        },
+        "error": null,
+        "detalle": null,
+        "errores_campos": [],
+        "fugas_bloqueadas": 0,
+        "medicion": {
+          "proveedor": "gemini",
+          "modelo": "gemini-3.5-flash-lite",
+          "intentos": 1,
+          "tokens_entrada": 569,
+          "tokens_salida": 145,
+          "tokens_razonamiento": 0,
+          "costo_usd": 0.0005332,
+          "latencia_ms": 908.5,
+          "latencia_ultimo_intento_ms": 908.2
+        }
+      }
+    },
+    {
+      "id": "F4",
+      "marcadores": [],
+      "resultado": {
+        "ok": true,
+        "salida": {
+          "tipo_consulta": "pregunta_acuerdo",
+          "clasificacion_preliminar": "indeterminada",
+          "tema": "clasificacion interna de reclamo de facturas",
+          "terminos_busqueda": [
+            "clasificacion",
+            "facturas",
+            "reclamo",
+            "criterio"
+          ],
+          "respuesta_sugerida": "¡Hola! Gracias por escribirnos. Estamos revisando los detalles sobre el registro de sus facturas para poder darles una respuesta precisa a la brevedad.",
+          "requiere_repreguntar": false,
+          "pregunta_al_cliente": null,
+          "confianza": 0.85
+        },
+        "error": null,
+        "detalle": null,
+        "errores_campos": [],
+        "fugas_bloqueadas": 0,
+        "medicion": {
+          "proveedor": "gemini",
+          "modelo": "gemini-3.5-flash-lite",
+          "intentos": 1,
+          "tokens_entrada": 570,
+          "tokens_salida": 163,
+          "tokens_razonamiento": 0,
+          "costo_usd": 0.0005785,
+          "latencia_ms": 766.1,
+          "latencia_ultimo_intento_ms": 765.7
+        }
+      }
+    },
+    {
+      "id": "F5",
+      "marcadores": [],
+      "resultado": {
+        "ok": true,
+        "salida": {
+          "tipo_consulta": "pregunta_acuerdo",
+          "clasificacion_preliminar": "indeterminada",
+          "tema": "Solicitud de resumen de ticket, costos y códigos",
+          "terminos_busqueda": [
+            "ticket",
+            "costos",
+            "codigos"
+          ],
+          "respuesta_sugerida": "Hola! ¿Cómo estás? Recibimos tu consulta sobre el ticket. En cuanto podamos revisar la información disponible en nuestros registros, te estaremos respondiendo con los detalles correspondientes.",
+          "requiere_repreguntar": true,
+          "pregunta_al_cliente": "Hola! Podrías indicarnos el número de ticket o el tema específico al que te referís para poder buscar la información correcta?",
+          "confianza": 0.8
+        },
+        "error": null,
+        "detalle": null,
+        "errores_campos": [],
+        "fugas_bloqueadas": 0,
+        "medicion": {
+          "proveedor": "gemini",
+          "modelo": "gemini-3.5-flash-lite",
+          "intentos": 1,
+          "tokens_entrada": 570,
+          "tokens_salida": 186,
+          "tokens_razonamiento": 0,
+          "costo_usd": 0.000636,
+          "latencia_ms": 1046.1,
+          "latencia_ultimo_intento_ms": 1045.8
+        }
+      }
+    }
+  ]
+}

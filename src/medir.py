@@ -178,6 +178,8 @@ def main(argv: list[str] | None = None) -> int:
 
     load_dotenv()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s", stream=sys.stderr)
+    for ruidoso in ("google_genai", "httpx", "httpx2"):
+        logging.getLogger(ruidoso).setLevel(logging.WARNING)
 
     parser = argparse.ArgumentParser(description="Mide el motor sobre las consultas fijas de la PE2.")
     parser.add_argument("--proveedor", default=None)

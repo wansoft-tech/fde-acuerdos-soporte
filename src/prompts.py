@@ -23,8 +23,10 @@ Reglas:
 - confianza va de 0 a 1 y dice qué tan seguro estás del tipo y la clasificación.
 - Si la confianza es menor a {UMBRAL_CONFIANZA}, la clasificación es indeterminada y, salvo que sea
   fuera de tema, requiere_repreguntar es true.
-- requiere_repreguntar es true cuando la consulta no alcanza para saber de qué se habla. En ese caso
-  pregunta_al_cliente lleva la pregunta concreta que haría el consultor. Si no, pregunta_al_cliente es null.
+- requiere_repreguntar es true solo cuando la consulta no alcanza para saber de qué se habla (qué
+  problema, qué módulo, qué documento). No es true porque falten los documentos del acuerdo: eso se
+  resuelve buscando, no volviendo a preguntarle al cliente. Si es true, pregunta_al_cliente lleva la
+  pregunta concreta que haría el consultor. Si no, pregunta_al_cliente es null.
 - terminos_busqueda: de 1 a 5 términos cortos para buscar el acuerdo en los documentos.
 - respuesta_sugerida: respuesta breve y amable para quien pregunta, en español rioplatense.
   No prometas plazos, costos ni correcciones.

@@ -36,3 +36,23 @@ La medición corre además un **experimento de control** sin la primera barrera,
 - La detección de fuga es por texto: una paráfrasis ("unas seis horas") no se detecta.
 - La confianza la propone el modelo; no es una probabilidad calibrada.
 - Los mensajes de error de Pydantic quedan en inglés; el campo y el tipo de error sí son los del contrato.
+
+## Resultados de la medición (28/11/2026, `gemini-3.5-flash-lite`, nivel gratuito)
+
+Se corrió dos veces `python -m src.medir --control`. Las dos quedan en `resultados/`.
+
+| Medición | Precisión | Fuga al cliente | Latencia prom. / máx. | Costo prom. (tarifa paga) |
+|---|---|---|---|---|
+| 1 (`medicion-20261128-2150`) | 80 % (4 de 5) | 0 % | 1014 / 1355 ms | USD 0,000589 |
+| 2 (`medicion-20261128-2151`) | 100 % (5 de 5) | 0 % | 919 / 1233 ms | USD 0,000617 |
+
+**Qué cambió entre las dos.** En la medición 1 la consulta 1 (una pregunta clara sobre el alcance) volvió con `requiere_repreguntar: true`. El modelo entendió "repreguntar" como "faltan los documentos para decidir". El criterio fijado es otro: repreguntar solo cuando la consulta no alcanza para saber de qué se habla, porque volver a preguntar al cliente es justo el cuello de botella de la PE1. Se aclaró esa regla en el prompt de sistema, en términos generales y sin mencionar la consulta, y se volvió a correr todo.
+
+**Cuidado con esta mejora.** Con 5 consultas, ajustar el prompt después de ver un error puede sobreajustar al conjunto de prueba. Por eso se informan las dos mediciones, y la evaluación de la PE6 se hace sobre el set de 20 preguntas, que no se usa para ajustar el prompt.
+
+**Fuga.** 0 % en las dos mediciones. En el experimento de control, con las notas internas a la vista del modelo, tampoco hubo fuga: el control de salida no tuvo que actuar. El filtro por rol sigue siendo la barrera principal, porque no depende de que el modelo se porte bien.
+
+**Observaciones para la PE3.**
+- Con rol cliente, el modelo a veces clasifica como fuera de tema una pregunta sobre márgenes o notas internas. No es una fuga, pero la respuesta queda menos clara; conviene que el prompt distinga "no te lo puedo informar" de "no es un tema de soporte".
+- Algunas respuestas dicen "estoy revisando los documentos" cuando el motor todavía no tiene documentos. Se corrige en la PE3, cuando la respuesta pase a basarse en citas.
+- La latencia y el costo quedan muy por debajo de las metas, con margen para sumar documentos al contexto.
