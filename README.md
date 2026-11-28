@@ -1,6 +1,6 @@
 # fde-acuerdos-soporte
 
-Asistente para las consultas de soporte que dependen de lo acordado con el cliente ("esto no funciona como acordamos", "¿esto entraba en el alcance?"). Trabajo del curso Forward Deployed Engineer de Coderhouse, de Tomás Berrotaran. Caso: Wansoft, partner de Odoo, con el cliente ficticio Distribuidora Las Acequias (`LAQ`). Todos los datos son ficticios.
+Asistente para las consultas de soporte que dependen de lo acordado con el cliente ("esto no funciona como acordamos", "¿esto entraba en el alcance?"). Trabajo del curso Forward Deployed Engineer de Coderhouse, de Tomás Berrotaran. Caso: Wansoft, partner de Odoo, con el cliente Distribuidora Las Acequias (`LAQ`).
 
 El repositorio crece en cada preentrega; cada una queda marcada con una etiqueta (`pe2`, `pe3`…).
 

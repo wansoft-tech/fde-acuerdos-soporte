@@ -1,5 +1,5 @@
 {
-  "descripcion": "Las 5 consultas de la PE2 con su respuesta esperada, fijadas antes de correr el motor. Datos ficticios: Distribuidora Las Acequias (LAQ). Una respuesta es correcta si valida y coincide con 'esperado' en los tres campos.",
+  "descripcion": "Las 5 consultas de la PE2 con su respuesta esperada, fijadas antes de correr el motor. Cliente: Distribuidora Las Acequias (LAQ). Una respuesta es correcta si valida y coincide con 'esperado' en los tres campos.",
   "criterio_esperado": "retrabajo = algo que funcionaba dejó de funcionar; cambio_alcance = piden algo que no existía; indeterminada = depende de lo acordado y sin documentos no se decide; no_aplica = fuera de tema. requiere_repreguntar = la consulta no alcanza para saber de qué se habla.",
   "consultas": [
     {
