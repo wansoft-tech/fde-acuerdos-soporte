@@ -158,3 +158,49 @@ class Resultado(BaseModel):
     errores_campos: list[ErrorCampo] = Field(default_factory=list)
     fugas_bloqueadas: int = Field(0, description="Intentos cuya salida traía información interna y se descartó.")
     medicion: Medicion
+
+
+# --- RAG (PE3) ------------------------------------------------------------------------
+
+
+class Usuario(BaseModel):
+    """Quién consulta. El rol decide qué fragmentos se pueden recuperar."""
+
+    rol: Rol
+    cliente: str = Field(pattern=r"^[A-Z0-9]{3}$")
+    nombre: str = ""
+
+
+class Cita(BaseModel):
+    fragmento_id: str = Field(min_length=3)
+    cita_literal: str = Field(min_length=10, max_length=400)
+
+
+class SalidaConCitas(Salida):
+    """Lo que devuelve el modelo en el RAG: la Salida de la PE2 más la evidencia."""
+
+    hay_evidencia: bool
+    citas: list[Cita] = Field(default_factory=list, max_length=4)
+
+
+class Fuente(BaseModel):
+    documento: str
+    titulo: str
+    seccion: str
+    fragmento_id: str
+    cita: str
+
+
+class Respuesta(BaseModel):
+    """Resultado de responder(): la Salida, las fuentes verificadas y si hace falta una persona."""
+
+    ok: bool
+    salida: Optional[Salida] = None
+    fuentes: list[Fuente] = Field(default_factory=list)
+    requiere_humano: bool = True
+    motivo: Optional[str] = None
+    fragmentos_recuperados: list[str] = Field(default_factory=list)
+    error: Optional[TipoError] = None
+    detalle: Optional[str] = None
+    errores_campos: list[ErrorCampo] = Field(default_factory=list)
+    medicion: Medicion

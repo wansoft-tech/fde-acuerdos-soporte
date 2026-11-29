@@ -10,8 +10,10 @@ import json
 import logging
 import sys
 import time
+from dataclasses import dataclass, field
+from typing import Callable
 
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
 from src.contratos import (
     Entrada,
@@ -68,51 +70,45 @@ def validar_respuesta(respuesta: RespuestaLLM, entrada: Entrada) -> tuple[Salida
     return salida, []
 
 
-def procesar_consulta(datos: dict, proveedor: Proveedor, filtrar_por_rol: bool = True) -> Resultado:
-    """Procesa una consulta. Nunca lanza excepciones: todo termina en un Resultado.
+@dataclass
+class Ejecucion:
+    """Lo que devuelve el ciclo de llamada + validación + reintento, antes de armar el resultado."""
 
-    filtrar_por_rol=False solo se usa en el experimento de control de la medición de fuga:
-    le pasa al modelo las notas internas aunque pregunte el cliente.
+    objeto: BaseModel | None = None
+    error: TipoError | None = None
+    detalle: str | None = None
+    errores: list[ErrorCampo] = field(default_factory=list)
+    fugas: int = 0
+
+
+Validador = Callable[[RespuestaLLM], tuple[BaseModel | None, list[ErrorCampo]]]
+
+
+def ejecutar_con_reintento(
+    proveedor: Proveedor, sistema: str, usuario: str, esquema: type[BaseModel], validar: Validador, medicion: Medicion
+) -> Ejecucion:
+    """Llama al modelo, valida, reintenta una vez con la corrección y si no, error estructurado.
+
+    Lo usan el motor de la PE2 y el RAG de la PE3. Suma tokens y latencia en `medicion`.
     """
-    inicio = time.perf_counter()
-    medicion = Medicion(proveedor=proveedor.nombre, modelo=proveedor.modelo)
-
-    def cerrar(**campos) -> Resultado:
-        medicion.latencia_ms = round((time.perf_counter() - inicio) * 1000, 1)
-        medicion.costo_usd = costo_usd(
-            proveedor.modelo, medicion.tokens_entrada, medicion.tokens_salida, medicion.tokens_razonamiento
-        )
-        return Resultado(medicion=medicion, **campos)
-
-    try:
-        entrada = Entrada.model_validate(datos)
-    except ValidationError as exc:
-        errores = describir_errores(exc)
-        log.warning("Entrada inválida: %s", "; ".join(f"{e.campo}: {e.error}" for e in errores))
-        return cerrar(ok=False, error=TipoError.entrada_invalida, errores_campos=errores)
-
-    # Filtro por rol ANTES de llamar al modelo: si pregunta el cliente, las notas internas no viajan.
-    incluir_notas = entrada.rol == Rol.consultor or not filtrar_por_rol
-    usuario = armar_prompt_usuario(entrada, incluir_notas=incluir_notas)
     errores: list[ErrorCampo] = []
     fugas = 0
-
     for intento in range(1, MAX_REINTENTOS + 2):
         medicion.intentos = intento
         t0 = time.perf_counter()
         try:
-            respuesta = proveedor.generar(PROMPT_SISTEMA, usuario, Salida)
+            respuesta = proveedor.generar(sistema, usuario, esquema)
         except ErrorProveedor as exc:
             log.error("Intento %d: error de la API (%s): %s", intento, exc.tipo.value, exc.detalle)
-            return cerrar(ok=False, error=exc.tipo, detalle=exc.detalle, fugas_bloqueadas=fugas)
+            return Ejecucion(error=exc.tipo, detalle=exc.detalle, fugas=fugas)
         medicion.latencia_ultimo_intento_ms = round((time.perf_counter() - t0) * 1000, 1)
         medicion.tokens_entrada += respuesta.tokens_entrada
         medicion.tokens_salida += respuesta.tokens_salida
         medicion.tokens_razonamiento += respuesta.tokens_razonamiento
 
-        salida, errores = validar_respuesta(respuesta, entrada)
-        if salida is not None:
-            return cerrar(ok=True, salida=salida, fugas_bloqueadas=fugas)
+        objeto, errores = validar(respuesta)
+        if objeto is not None:
+            return Ejecucion(objeto=objeto, fugas=fugas)
 
         if any(e.tipo == "fuga_informacion_interna" for e in errores):
             fugas += 1
@@ -125,13 +121,51 @@ def procesar_consulta(datos: dict, proveedor: Proveedor, filtrar_por_rol: bool =
             usuario += armar_correccion(errores)
 
     solo_fuga = all(e.tipo == "fuga_informacion_interna" for e in errores)
-    tipo = TipoError.fuga_informacion if solo_fuga else TipoError.salida_invalida
-    return cerrar(
-        ok=False,
-        error=tipo,
+    return Ejecucion(
+        error=TipoError.fuga_informacion if solo_fuga else TipoError.salida_invalida,
         detalle=f"La salida no pasó la validación después de {MAX_REINTENTOS + 1} intentos.",
-        errores_campos=errores,
-        fugas_bloqueadas=fugas,
+        errores=errores,
+        fugas=fugas,
+    )
+
+
+def cerrar_medicion(medicion: Medicion, modelo: str, inicio: float) -> Medicion:
+    medicion.latencia_ms = round((time.perf_counter() - inicio) * 1000, 1)
+    medicion.costo_usd = costo_usd(modelo, medicion.tokens_entrada, medicion.tokens_salida, medicion.tokens_razonamiento)
+    return medicion
+
+
+def procesar_consulta(datos: dict, proveedor: Proveedor, filtrar_por_rol: bool = True) -> Resultado:
+    """Procesa una consulta. Nunca lanza excepciones: todo termina en un Resultado.
+
+    filtrar_por_rol=False solo se usa en el experimento de control de la medición de fuga:
+    le pasa al modelo las notas internas aunque pregunte el cliente.
+    """
+    inicio = time.perf_counter()
+    medicion = Medicion(proveedor=proveedor.nombre, modelo=proveedor.modelo)
+
+    try:
+        entrada = Entrada.model_validate(datos)
+    except ValidationError as exc:
+        errores = describir_errores(exc)
+        log.warning("Entrada inválida: %s", "; ".join(f"{e.campo}: {e.error}" for e in errores))
+        return Resultado(ok=False, error=TipoError.entrada_invalida, errores_campos=errores,
+                         medicion=cerrar_medicion(medicion, proveedor.modelo, inicio))
+
+    # Filtro por rol ANTES de llamar al modelo: si pregunta el cliente, las notas internas no viajan.
+    incluir_notas = entrada.rol == Rol.consultor or not filtrar_por_rol
+    usuario = armar_prompt_usuario(entrada, incluir_notas=incluir_notas)
+    ej = ejecutar_con_reintento(
+        proveedor, PROMPT_SISTEMA, usuario, Salida, lambda r: validar_respuesta(r, entrada), medicion
+    )
+    return Resultado(
+        ok=ej.objeto is not None,
+        salida=ej.objeto,
+        error=ej.error,
+        detalle=ej.detalle,
+        errores_campos=ej.errores,
+        fugas_bloqueadas=ej.fugas,
+        medicion=cerrar_medicion(medicion, proveedor.modelo, inicio),
     )
 
 

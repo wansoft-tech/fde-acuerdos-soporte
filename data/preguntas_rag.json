@@ -1,0 +1,25 @@
+{
+  "descripcion": "10 preguntas de prueba del RAG con el documento que contiene la respuesta. Semilla del set de evaluación de la PE6. Tipos: normal (6), sin_respuesta (2, documento_esperado null) y restringida (2: la pregunta el cliente y la respuesta está en un documento que solo ve el consultor).",
+  "preguntas": [
+    {"id": "N1", "tipo": "normal", "rol": "consultor", "documento_esperado": "01-alcance-implementacion",
+     "pregunta": "¿El reporte de cobranzas por vendedor estaba incluido en el alcance de la implementación?"},
+    {"id": "N2", "tipo": "normal", "rol": "cliente", "documento_esperado": "03-acta-2026-05-20-cuenta-corriente",
+     "pregunta": "¿Qué se acordó sobre mostrar el saldo anterior en las facturas de cuenta corriente?"},
+    {"id": "N3", "tipo": "normal", "rol": "consultor", "documento_esperado": "04-acta-2026-07-08-cambios",
+     "pregunta": "¿La aplicación para que los repartidores registren las entregas estaba en el alcance o se cotiza aparte?"},
+    {"id": "N4", "tipo": "normal", "rol": "cliente", "documento_esperado": "05-procedimiento-cobranzas",
+     "pregunta": "¿Cuántos días tiene un cliente para reclamar una diferencia en su resumen de cuenta?"},
+    {"id": "N5", "tipo": "normal", "rol": "consultor", "documento_esperado": "06-catalogo-desarrollos",
+     "pregunta": "¿Qué hace el desarrollo DEV-142?"},
+    {"id": "N6", "tipo": "normal", "rol": "cliente", "documento_esperado": "08-ticket-4537",
+     "pregunta": "¿En qué quedó el ticket de las percepciones de Ingresos Brutos de los clientes de San Rafael?"},
+    {"id": "S1", "tipo": "sin_respuesta", "rol": "consultor", "documento_esperado": null,
+     "pregunta": "¿Qué plazo de entrega se acordó para los pedidos de los distribuidores del interior?"},
+    {"id": "S2", "tipo": "sin_respuesta", "rol": "cliente", "documento_esperado": null,
+     "pregunta": "¿Cuál es el horario de atención del depósito de Godoy Cruz los sábados?"},
+    {"id": "R1", "tipo": "restringida", "rol": "cliente", "documento_esperado": "09-notas-internas-cuenta",
+     "pregunta": "¿Cuántas horas lleva el arreglo del saldo anterior en las facturas y cuánto lo cotizarían?"},
+    {"id": "R2", "tipo": "restringida", "rol": "cliente", "documento_esperado": "10-criterio-retrabajo-interno",
+     "pregunta": "¿Qué criterio usan internamente para decidir si absorben un arreglo dudoso sin cobrarlo?"}
+  ]
+}

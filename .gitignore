@@ -7,3 +7,7 @@ venv/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Base vectorial y caché de embeddings (se regeneran con python -m src.rag.ingestar)
+.chroma/
+.cache/
