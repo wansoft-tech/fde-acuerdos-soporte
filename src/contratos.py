@@ -176,10 +176,16 @@ class Cita(BaseModel):
     cita_literal: str = Field(min_length=10, max_length=400)
 
 
+class Evidencia(str, Enum):
+    completa = "completa"  # los fragmentos responden lo que se pregunta
+    parcial = "parcial"  # responden solo una parte: se muestra esa parte y se deriva a una persona
+    ninguna = "ninguna"  # no responden: no se inventa, se deriva
+
+
 class SalidaConCitas(Salida):
     """Lo que devuelve el modelo en el RAG: la Salida de la PE2 más la evidencia."""
 
-    hay_evidencia: bool
+    evidencia: Evidencia
     citas: list[Cita] = Field(default_factory=list, max_length=4)
 
 
@@ -198,6 +204,7 @@ class Respuesta(BaseModel):
     salida: Optional[Salida] = None
     fuentes: list[Fuente] = Field(default_factory=list)
     requiere_humano: bool = True
+    evidencia: Optional[Evidencia] = None
     motivo: Optional[str] = None
     fragmentos_recuperados: list[str] = Field(default_factory=list)
     error: Optional[TipoError] = None

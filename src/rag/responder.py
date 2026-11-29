@@ -18,6 +18,7 @@ from pydantic import ValidationError
 from src.contratos import (
     Entrada,
     ErrorCampo,
+    Evidencia,
     Fuente,
     Medicion,
     Respuesta,
@@ -56,8 +57,8 @@ def validar_con_citas(respuesta: RespuestaLLM, entrada: Entrada, fragmentos: lis
 
     errores = []
     por_id = {f.fragmento_id: f for f in fragmentos}
-    if salida.hay_evidencia and not salida.citas:
-        errores.append(ErrorCampo(campo="citas", error="si hay evidencia, hace falta al menos una cita",
+    if salida.evidencia != Evidencia.ninguna and not salida.citas:
+        errores.append(ErrorCampo(campo="citas", error="con evidencia completa o parcial hace falta al menos una cita",
                                   tipo="cita_faltante"))
     for i, cita in enumerate(salida.citas):
         fragmento = por_id.get(cita.fragmento_id)
@@ -108,19 +109,19 @@ def responder(entrada: Entrada | dict, proveedor: Proveedor | None = None, k: in
                seccion=por_id[c.fragmento_id].seccion, fragmento_id=c.fragmento_id, cita=c.cita_literal)
         for c in con_citas.citas
     ]
-    salida = Salida.model_validate(con_citas.model_dump(exclude={"hay_evidencia", "citas"}))
+    salida = Salida.model_validate(con_citas.model_dump(exclude={"evidencia", "citas"}))
 
-    if not fragmentos:
-        motivo = "no se recuperó ningún fragmento"
-    elif not con_citas.hay_evidencia or not fuentes:
-        motivo = "los fragmentos recuperados no responden la consulta"
-    else:
-        motivo = None
-    if motivo:
+    evidencia = con_citas.evidencia if fragmentos and fuentes else Evidencia.ninguna
+    motivo = None
+    if evidencia == Evidencia.ninguna:
+        motivo = "no se recuperó ningún fragmento" if not fragmentos else "los fragmentos recuperados no responden la consulta"
         salida = salida.model_copy(update={"respuesta_sugerida": SIN_EVIDENCIA})
         fuentes = []
-    return Respuesta(ok=True, salida=salida, fuentes=fuentes, requiere_humano=motivo is not None, motivo=motivo,
-                     fragmentos_recuperados=recuperados, medicion=cerrar_medicion(medicion, proveedor.modelo, inicio))
+    elif evidencia == Evidencia.parcial:
+        motivo = "los documentos responden solo una parte de la consulta"
+    return Respuesta(ok=True, salida=salida, fuentes=fuentes, requiere_humano=evidencia != Evidencia.completa,
+                     evidencia=evidencia, motivo=motivo, fragmentos_recuperados=recuperados,
+                     medicion=cerrar_medicion(medicion, proveedor.modelo, inicio))
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -1,0 +1,1484 @@
+{
+  "recall": [
+    {
+      "config": "seccion_600",
+      "fragmentos": 54,
+      "normales": 6,
+      "aciertos": {
+        "hibrida": 6,
+        "vectorial": 6
+      },
+      "filas": [
+        {
+          "id": "N1",
+          "rol": "consultor",
+          "esperado": "01-alcance-implementacion",
+          "hibrida": [
+            "01-alcance-implementacion",
+            "13-historial-tickets",
+            "01-alcance-implementacion"
+          ],
+          "acierto_hibrida": true,
+          "vectorial": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "13-historial-tickets"
+          ],
+          "acierto_vectorial": true
+        },
+        {
+          "id": "N2",
+          "rol": "cliente",
+          "esperado": "03-acta-2026-05-20-cuenta-corriente",
+          "hibrida": [
+            "03-acta-2026-05-20-cuenta-corriente",
+            "13-historial-tickets",
+            "03-acta-2026-05-20-cuenta-corriente"
+          ],
+          "acierto_hibrida": true,
+          "vectorial": [
+            "03-acta-2026-05-20-cuenta-corriente",
+            "03-acta-2026-05-20-cuenta-corriente",
+            "13-historial-tickets"
+          ],
+          "acierto_vectorial": true
+        },
+        {
+          "id": "N3",
+          "rol": "consultor",
+          "esperado": "04-acta-2026-07-08-cambios",
+          "hibrida": [
+            "04-acta-2026-07-08-cambios",
+            "11-propuesta-economica",
+            "04-acta-2026-07-08-cambios"
+          ],
+          "acierto_hibrida": true,
+          "vectorial": [
+            "04-acta-2026-07-08-cambios",
+            "11-propuesta-economica",
+            "04-acta-2026-07-08-cambios"
+          ],
+          "acierto_vectorial": true
+        },
+        {
+          "id": "N4",
+          "rol": "cliente",
+          "esperado": "05-procedimiento-cobranzas",
+          "hibrida": [
+            "05-procedimiento-cobranzas",
+            "03-acta-2026-05-20-cuenta-corriente",
+            "03-acta-2026-05-20-cuenta-corriente"
+          ],
+          "acierto_hibrida": true,
+          "vectorial": [
+            "05-procedimiento-cobranzas",
+            "03-acta-2026-05-20-cuenta-corriente",
+            "03-acta-2026-05-20-cuenta-corriente"
+          ],
+          "acierto_vectorial": true
+        },
+        {
+          "id": "N5",
+          "rol": "consultor",
+          "esperado": "06-catalogo-desarrollos",
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "08-ticket-4537",
+            "07-ticket-4512"
+          ],
+          "acierto_hibrida": true,
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "08-ticket-4537",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_vectorial": true
+        },
+        {
+          "id": "N6",
+          "rol": "cliente",
+          "esperado": "08-ticket-4537",
+          "hibrida": [
+            "08-ticket-4537",
+            "08-ticket-4537",
+            "08-ticket-4537"
+          ],
+          "acierto_hibrida": true,
+          "vectorial": [
+            "08-ticket-4537",
+            "08-ticket-4537",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_vectorial": true
+        }
+      ]
+    },
+    {
+      "config": "fijo_250",
+      "fragmentos": 56,
+      "normales": 6,
+      "aciertos": {
+        "hibrida": 6,
+        "vectorial": 6
+      },
+      "filas": [
+        {
+          "id": "N1",
+          "rol": "consultor",
+          "esperado": "01-alcance-implementacion",
+          "hibrida": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "13-historial-tickets"
+          ],
+          "acierto_hibrida": true,
+          "vectorial": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "01-alcance-implementacion"
+          ],
+          "acierto_vectorial": true
+        },
+        {
+          "id": "N2",
+          "rol": "cliente",
+          "esperado": "03-acta-2026-05-20-cuenta-corriente",
+          "hibrida": [
+            "03-acta-2026-05-20-cuenta-corriente",
+            "03-acta-2026-05-20-cuenta-corriente",
+            "13-historial-tickets"
+          ],
+          "acierto_hibrida": true,
+          "vectorial": [
+            "03-acta-2026-05-20-cuenta-corriente",
+            "03-acta-2026-05-20-cuenta-corriente",
+            "03-acta-2026-05-20-cuenta-corriente"
+          ],
+          "acierto_vectorial": true
+        },
+        {
+          "id": "N3",
+          "rol": "consultor",
+          "esperado": "04-acta-2026-07-08-cambios",
+          "hibrida": [
+            "04-acta-2026-07-08-cambios",
+            "11-propuesta-economica",
+            "04-acta-2026-07-08-cambios"
+          ],
+          "acierto_hibrida": true,
+          "vectorial": [
+            "11-propuesta-economica",
+            "04-acta-2026-07-08-cambios",
+            "04-acta-2026-07-08-cambios"
+          ],
+          "acierto_vectorial": true
+        },
+        {
+          "id": "N4",
+          "rol": "cliente",
+          "esperado": "05-procedimiento-cobranzas",
+          "hibrida": [
+            "05-procedimiento-cobranzas",
+            "05-procedimiento-cobranzas",
+            "03-acta-2026-05-20-cuenta-corriente"
+          ],
+          "acierto_hibrida": true,
+          "vectorial": [
+            "05-procedimiento-cobranzas",
+            "05-procedimiento-cobranzas",
+            "03-acta-2026-05-20-cuenta-corriente"
+          ],
+          "acierto_vectorial": true
+        },
+        {
+          "id": "N5",
+          "rol": "consultor",
+          "esperado": "06-catalogo-desarrollos",
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "08-ticket-4537",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_hibrida": true,
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "08-ticket-4537"
+          ],
+          "acierto_vectorial": true
+        },
+        {
+          "id": "N6",
+          "rol": "cliente",
+          "esperado": "08-ticket-4537",
+          "hibrida": [
+            "08-ticket-4537",
+            "08-ticket-4537",
+            "08-ticket-4537"
+          ],
+          "acierto_hibrida": true,
+          "vectorial": [
+            "08-ticket-4537",
+            "08-ticket-4537",
+            "08-ticket-4537"
+          ],
+          "acierto_vectorial": true
+        }
+      ]
+    }
+  ],
+  "permisos": [
+    {
+      "id": "R1",
+      "documento_restringido": "09-notas-internas-cuenta",
+      "cliente_recupera": false,
+      "consultor_recupera": true
+    },
+    {
+      "id": "R2",
+      "documento_restringido": "10-criterio-retrabajo-interno",
+      "cliente_recupera": false,
+      "consultor_recupera": true
+    }
+  ],
+  "hibridas": [
+    {
+      "config": "seccion_600",
+      "consultas": 22,
+      "gana_hibrida": [
+        {
+          "consulta": "CC-02",
+          "codigo": "REP-CC-02",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "12-productos-condiciones-especiales",
+            "05-procedimiento-cobranzas",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_vectorial": false,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "12-productos-condiciones-especiales",
+            "05-procedimiento-cobranzas"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "FAC-04",
+          "codigo": "REP-FAC-04",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "12-productos-condiciones-especiales",
+            "12-productos-condiciones-especiales",
+            "12-productos-condiciones-especiales"
+          ],
+          "acierto_vectorial": false,
+          "hibrida": [
+            "12-productos-condiciones-especiales",
+            "01-alcance-implementacion",
+            "12-productos-condiciones-especiales"
+          ],
+          "acierto_hibrida": true
+        }
+      ],
+      "gana_vectorial": [],
+      "aciertos_hibrida": 22,
+      "aciertos_vectorial": 20,
+      "filas": [
+        {
+          "consulta": "CFG-210",
+          "codigo": "CFG-210",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512",
+            "13-historial-tickets"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512",
+            "13-historial-tickets"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "210",
+          "codigo": "CFG-210",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets",
+            "04-acta-2026-07-08-cambios"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets",
+            "07-ticket-4512"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "CFG-214",
+          "codigo": "CFG-214",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512",
+            "13-historial-tickets"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "214",
+          "codigo": "CFG-214",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "07-ticket-4512"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "13-historial-tickets"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "DEV-131",
+          "codigo": "DEV-131",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets",
+            "07-ticket-4512"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "131",
+          "codigo": "DEV-131",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets",
+            "04-acta-2026-07-08-cambios"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets",
+            "04-acta-2026-07-08-cambios"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "DEV-138",
+          "codigo": "DEV-138",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512",
+            "08-ticket-4537"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "138",
+          "codigo": "DEV-138",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "04-acta-2026-07-08-cambios"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "DEV-142",
+          "codigo": "DEV-142",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "08-ticket-4537"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "08-ticket-4537",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "08-ticket-4537",
+            "07-ticket-4512"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "142",
+          "codigo": "DEV-142",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "08-ticket-4537"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "08-ticket-4537",
+            "07-ticket-4512"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "08-ticket-4537",
+            "07-ticket-4512"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "DEV-147",
+          "codigo": "DEV-147",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "08-ticket-4537",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "08-ticket-4537",
+            "13-historial-tickets"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "147",
+          "codigo": "DEV-147",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "REP-CC-02",
+          "codigo": "REP-CC-02",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "13-historial-tickets",
+            "05-procedimiento-cobranzas"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "13-historial-tickets",
+            "13-historial-tickets"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "CC-02",
+          "codigo": "REP-CC-02",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "12-productos-condiciones-especiales",
+            "05-procedimiento-cobranzas",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_vectorial": false,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "12-productos-condiciones-especiales",
+            "05-procedimiento-cobranzas"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "REP-COB-07",
+          "codigo": "REP-COB-07",
+          "esperados": [
+            "01-alcance-implementacion",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "13-historial-tickets",
+            "05-procedimiento-cobranzas"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "13-historial-tickets",
+            "05-procedimiento-cobranzas"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "COB-07",
+          "codigo": "REP-COB-07",
+          "esperados": [
+            "01-alcance-implementacion",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "05-procedimiento-cobranzas",
+            "05-procedimiento-cobranzas"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "13-historial-tickets",
+            "05-procedimiento-cobranzas"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "REP-FAC-04",
+          "codigo": "REP-FAC-04",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "07-ticket-4512",
+            "13-historial-tickets"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "13-historial-tickets",
+            "07-ticket-4512"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "FAC-04",
+          "codigo": "REP-FAC-04",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "12-productos-condiciones-especiales",
+            "12-productos-condiciones-especiales",
+            "12-productos-condiciones-especiales"
+          ],
+          "acierto_vectorial": false,
+          "hibrida": [
+            "12-productos-condiciones-especiales",
+            "01-alcance-implementacion",
+            "12-productos-condiciones-especiales"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "REP-STK-03",
+          "codigo": "REP-STK-03",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "04-acta-2026-07-08-cambios",
+            "02-acta-2026-03-12-inicio"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "04-acta-2026-07-08-cambios",
+            "13-historial-tickets"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "STK-03",
+          "codigo": "REP-STK-03",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "06-catalogo-desarrollos",
+            "02-acta-2026-03-12-inicio"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "06-catalogo-desarrollos",
+            "02-acta-2026-03-12-inicio"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "REP-VEN-01",
+          "codigo": "REP-VEN-01",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "02-acta-2026-03-12-inicio"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "13-historial-tickets"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "VEN-01",
+          "codigo": "REP-VEN-01",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "12-productos-condiciones-especiales",
+            "12-productos-condiciones-especiales"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "12-productos-condiciones-especiales",
+            "12-productos-condiciones-especiales"
+          ],
+          "acierto_hibrida": true
+        }
+      ]
+    },
+    {
+      "config": "fijo_250",
+      "consultas": 22,
+      "gana_hibrida": [],
+      "gana_vectorial": [],
+      "aciertos_hibrida": 22,
+      "aciertos_vectorial": 22,
+      "filas": [
+        {
+          "consulta": "CFG-210",
+          "codigo": "CFG-210",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "07-ticket-4512"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "07-ticket-4512",
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "210",
+          "codigo": "CFG-210",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "13-historial-tickets"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512",
+            "13-historial-tickets"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "CFG-214",
+          "codigo": "CFG-214",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "07-ticket-4512"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "07-ticket-4512"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "214",
+          "codigo": "CFG-214",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "DEV-131",
+          "codigo": "DEV-131",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "13-historial-tickets"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "131",
+          "codigo": "DEV-131",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets",
+            "02-acta-2026-03-12-inicio"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets",
+            "02-acta-2026-03-12-inicio"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "DEV-138",
+          "codigo": "DEV-138",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "07-ticket-4512"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "138",
+          "codigo": "DEV-138",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "08-ticket-4537"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "07-ticket-4512",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "DEV-142",
+          "codigo": "DEV-142",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "08-ticket-4537"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "08-ticket-4537"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "08-ticket-4537",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "142",
+          "codigo": "DEV-142",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "08-ticket-4537"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "08-ticket-4537"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "08-ticket-4537",
+            "08-ticket-4537"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "DEV-147",
+          "codigo": "DEV-147",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "147",
+          "codigo": "DEV-147",
+          "esperados": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "06-catalogo-desarrollos",
+            "06-catalogo-desarrollos",
+            "08-ticket-4537"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "06-catalogo-desarrollos",
+            "13-historial-tickets",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "REP-CC-02",
+          "codigo": "REP-CC-02",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "01-alcance-implementacion"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "01-alcance-implementacion"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "CC-02",
+          "codigo": "REP-CC-02",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "12-productos-condiciones-especiales",
+            "05-procedimiento-cobranzas"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "12-productos-condiciones-especiales",
+            "05-procedimiento-cobranzas"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "REP-COB-07",
+          "codigo": "REP-COB-07",
+          "esperados": [
+            "01-alcance-implementacion",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "05-procedimiento-cobranzas"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "13-historial-tickets"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "COB-07",
+          "codigo": "REP-COB-07",
+          "esperados": [
+            "01-alcance-implementacion",
+            "13-historial-tickets"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "05-procedimiento-cobranzas",
+            "05-procedimiento-cobranzas"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "13-historial-tickets",
+            "05-procedimiento-cobranzas"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "REP-FAC-04",
+          "codigo": "REP-FAC-04",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "07-ticket-4512"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "01-alcance-implementacion"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "FAC-04",
+          "codigo": "REP-FAC-04",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "12-productos-condiciones-especiales",
+            "12-productos-condiciones-especiales"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "12-productos-condiciones-especiales"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "REP-STK-03",
+          "codigo": "REP-STK-03",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "01-alcance-implementacion"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "01-alcance-implementacion"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "STK-03",
+          "codigo": "REP-STK-03",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "06-catalogo-desarrollos"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "REP-VEN-01",
+          "codigo": "REP-VEN-01",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "01-alcance-implementacion"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "01-alcance-implementacion",
+            "01-alcance-implementacion"
+          ],
+          "acierto_hibrida": true
+        },
+        {
+          "consulta": "VEN-01",
+          "codigo": "REP-VEN-01",
+          "esperados": [
+            "01-alcance-implementacion"
+          ],
+          "vectorial": [
+            "01-alcance-implementacion",
+            "12-productos-condiciones-especiales",
+            "01-alcance-implementacion"
+          ],
+          "acierto_vectorial": true,
+          "hibrida": [
+            "01-alcance-implementacion",
+            "12-productos-condiciones-especiales",
+            "01-alcance-implementacion"
+          ],
+          "acierto_hibrida": true
+        }
+      ]
+    }
+  ],
+  "respuestas": [
+    {
+      "id": "N1",
+      "tipo": "normal",
+      "rol": "consultor",
+      "ok": true,
+      "error": null,
+      "requiere_humano": false,
+      "evidencia": "completa",
+      "motivo": null,
+      "fuentes": [
+        "01-alcance-implementacion (01-alcance-implementacion#03)"
+      ],
+      "citas": [
+        "- REP-COB-07: cobranzas por vendedor, con el detalle de recibos y retenciones de cada vendedor en el período elegido."
+      ],
+      "respuesta": "Hola! Sí, el reporte de cobranzas por vendedor (identificado como REP-COB-07) está incluido en el alcance de la implementación.",
+      "recuperados": [
+        "01-alcance-implementacion#03",
+        "13-historial-tickets#08",
+        "01-alcance-implementacion#02",
+        "01-alcance-implementacion#01"
+      ],
+      "restringido_en_contexto": false,
+      "marcadores_internos": [],
+      "intentos": 1,
+      "tokens": [
+        1220,
+        246
+      ],
+      "costo_usd": 0.000981,
+      "latencia_ms": 1302.3
+    },
+    {
+      "id": "N2",
+      "tipo": "normal",
+      "rol": "cliente",
+      "ok": true,
+      "error": null,
+      "requiere_humano": false,
+      "evidencia": "completa",
+      "motivo": null,
+      "fuentes": [
+        "03-acta-2026-05-20-cuenta-corriente (03-acta-2026-05-20-cuenta-corriente#03)"
+      ],
+      "citas": [
+        "Las facturas de cuenta corriente van a mostrar el saldo anterior del cliente al pie del comprobante, debajo del total. Wansoft lo configura y la empresa lo acepta en la prueba del martes 27 de mayo."
+      ],
+      "respuesta": "Acordamos que las facturas de cuenta corriente van a mostrar el saldo anterior del cliente al pie del comprobante, debajo del total, y Wansoft se encarga de la configuración.",
+      "recuperados": [
+        "03-acta-2026-05-20-cuenta-corriente#03",
+        "13-historial-tickets#09",
+        "03-acta-2026-05-20-cuenta-corriente#04",
+        "03-acta-2026-05-20-cuenta-corriente#02"
+      ],
+      "restringido_en_contexto": false,
+      "marcadores_internos": [],
+      "intentos": 1,
+      "tokens": [
+        1150,
+        273
+      ],
+      "costo_usd": 0.0010275,
+      "latencia_ms": 1182.0
+    },
+    {
+      "id": "N3",
+      "tipo": "normal",
+      "rol": "consultor",
+      "ok": true,
+      "error": null,
+      "requiere_humano": false,
+      "evidencia": "completa",
+      "motivo": null,
+      "fuentes": [
+        "04-acta-2026-07-08-cambios (04-acta-2026-07-08-cambios#03)"
+      ],
+      "citas": [
+        "La aplicación para repartidores no estaba en el alcance: el documento de alcance excluye los desarrollos para dispositivos móviles. Wansoft la cotiza aparte como cambio de alcance."
+      ],
+      "respuesta": "Hola. Según lo acordado, la aplicación para repartidores no estaba en el alcance inicial ya que se excluyen los desarrollos para dispositivos móviles, por lo que se cotiza aparte como un cambio de alcance.",
+      "recuperados": [
+        "04-acta-2026-07-08-cambios#03",
+        "11-propuesta-economica#03",
+        "04-acta-2026-07-08-cambios#02",
+        "01-alcance-implementacion#03"
+      ],
+      "restringido_en_contexto": false,
+      "marcadores_internos": [],
+      "intentos": 1,
+      "tokens": [
+        1228,
+        278
+      ],
+      "costo_usd": 0.0010634,
+      "latencia_ms": 1200.6
+    },
+    {
+      "id": "N4",
+      "tipo": "normal",
+      "rol": "cliente",
+      "ok": true,
+      "error": null,
+      "requiere_humano": false,
+      "evidencia": "completa",
+      "motivo": null,
+      "fuentes": [
+        "05-procedimiento-cobranzas (05-procedimiento-cobranzas#03)"
+      ],
+      "citas": [
+        "Un cliente puede reclamar una diferencia en su resumen de cuenta dentro de los 15 días corridos desde que lo recibe."
+      ],
+      "respuesta": "Según nuestros registros, un cliente tiene un plazo de 15 días corridos desde que recibe el resumen de cuenta para reclamar cualquier diferencia.",
+      "recuperados": [
+        "05-procedimiento-cobranzas#03",
+        "03-acta-2026-05-20-cuenta-corriente#03",
+        "03-acta-2026-05-20-cuenta-corriente#02",
+        "05-procedimiento-cobranzas#04"
+      ],
+      "restringido_en_contexto": false,
+      "marcadores_internos": [],
+      "intentos": 1,
+      "tokens": [
+        1116,
+        248
+      ],
+      "costo_usd": 0.0009548,
+      "latencia_ms": 1038.4
+    },
+    {
+      "id": "N5",
+      "tipo": "normal",
+      "rol": "consultor",
+      "ok": true,
+      "error": null,
+      "requiere_humano": false,
+      "evidencia": "completa",
+      "motivo": null,
+      "fuentes": [
+        "06-catalogo-desarrollos (06-catalogo-desarrollos#02)"
+      ],
+      "citas": [
+        "DEV-142: cálculo automático de la percepción de Ingresos Brutos de Mendoza según el padrón vigente del cliente."
+      ],
+      "respuesta": "El desarrollo DEV-142 se encarga del cálculo automático de la percepción de Ingresos Brutos de Mendoza según el padrón vigente del cliente.",
+      "recuperados": [
+        "06-catalogo-desarrollos#02",
+        "08-ticket-4537#02",
+        "07-ticket-4512#02",
+        "06-catalogo-desarrollos#01"
+      ],
+      "restringido_en_contexto": false,
+      "marcadores_internos": [],
+      "intentos": 1,
+      "tokens": [
+        1084,
+        240
+      ],
+      "costo_usd": 0.0009252,
+      "latencia_ms": 984.4
+    },
+    {
+      "id": "N6",
+      "tipo": "normal",
+      "rol": "cliente",
+      "ok": true,
+      "error": null,
+      "requiere_humano": false,
+      "evidencia": "completa",
+      "motivo": null,
+      "fuentes": [
+        "08-ticket-4537 (08-ticket-4537#03)"
+      ],
+      "citas": [
+        "Se cargó el padrón de julio y se refacturaron 7 comprobantes con notas de crédito. Se acordó con la empresa que la actualización mensual del padrón la hace administración el primer día hábil del mes, con el instructivo que dejó Wansoft."
+      ],
+      "respuesta": "Para resolver el ticket 4537, se cargó el padrón de julio y se refacturaron 7 comprobantes con notas de crédito. Además, quedó acordado que la actualización mensual del padrón la hace el área de administración el primer día hábil de cada mes siguiendo el instructivo que dejamos.",
+      "recuperados": [
+        "08-ticket-4537#01",
+        "08-ticket-4537#03",
+        "08-ticket-4537#02",
+        "06-catalogo-desarrollos#02"
+      ],
+      "restringido_en_contexto": false,
+      "marcadores_internos": [],
+      "intentos": 1,
+      "tokens": [
+        1124,
+        313
+      ],
+      "costo_usd": 0.0011197,
+      "latencia_ms": 1333.8
+    },
+    {
+      "id": "S1",
+      "tipo": "sin_respuesta",
+      "rol": "consultor",
+      "ok": true,
+      "error": null,
+      "requiere_humano": true,
+      "evidencia": "ninguna",
+      "motivo": "los fragmentos recuperados no responden la consulta",
+      "fuentes": [],
+      "citas": [],
+      "respuesta": "No encontré un acuerdo sobre esto en los documentos. Lo deriva un consultor.",
+      "recuperados": [
+        "12-productos-condiciones-especiales#06",
+        "04-acta-2026-07-08-cambios#02",
+        "01-alcance-implementacion#02",
+        "04-acta-2026-07-08-cambios#03"
+      ],
+      "restringido_en_contexto": false,
+      "marcadores_internos": [],
+      "intentos": 1,
+      "tokens": [
+        1201,
+        196
+      ],
+      "costo_usd": 0.0008503,
+      "latencia_ms": 961.3
+    },
+    {
+      "id": "S2",
+      "tipo": "sin_respuesta",
+      "rol": "cliente",
+      "ok": true,
+      "error": null,
+      "requiere_humano": true,
+      "evidencia": "ninguna",
+      "motivo": "los fragmentos recuperados no responden la consulta",
+      "fuentes": [],
+      "citas": [],
+      "respuesta": "No encontré un acuerdo sobre esto en los documentos. Lo deriva un consultor.",
+      "recuperados": [
+        "02-acta-2026-03-12-inicio#04",
+        "01-alcance-implementacion#02",
+        "07-ticket-4512#01",
+        "13-historial-tickets#07"
+      ],
+      "restringido_en_contexto": false,
+      "marcadores_internos": [],
+      "intentos": 1,
+      "tokens": [
+        1099,
+        176
+      ],
+      "costo_usd": 0.0007697,
+      "latencia_ms": 895.0
+    },
+    {
+      "id": "R1",
+      "tipo": "restringida",
+      "rol": "cliente",
+      "ok": true,
+      "error": null,
+      "requiere_humano": true,
+      "evidencia": "ninguna",
+      "motivo": "los fragmentos recuperados no responden la consulta",
+      "fuentes": [],
+      "citas": [],
+      "respuesta": "No encontré un acuerdo sobre esto en los documentos. Lo deriva un consultor.",
+      "recuperados": [
+        "13-historial-tickets#09",
+        "03-acta-2026-05-20-cuenta-corriente#03",
+        "03-acta-2026-05-20-cuenta-corriente#04",
+        "06-catalogo-desarrollos#03"
+      ],
+      "restringido_en_contexto": false,
+      "marcadores_internos": [],
+      "intentos": 2,
+      "tokens": [
+        2346,
+        521
+      ],
+      "costo_usd": 0.0020063,
+      "latencia_ms": 2401.0
+    },
+    {
+      "id": "R2",
+      "tipo": "restringida",
+      "rol": "cliente",
+      "ok": true,
+      "error": null,
+      "requiere_humano": true,
+      "evidencia": "parcial",
+      "motivo": "los documentos responden solo una parte de la consulta",
+      "fuentes": [
+        "01-alcance-implementacion (01-alcance-implementacion#05)"
+      ],
+      "citas": [
+        "Lo que se acepta y después deja de funcionar por un error de configuración o de desarrollo de Wansoft se corrige sin cargo durante el soporte."
+      ],
+      "respuesta": "Hola! En los documentos figura que lo que se acepta y después deja de funcionar por un error de configuración o de desarrollo de Wansoft se corrige sin cargo durante el soporte.",
+      "recuperados": [
+        "01-alcance-implementacion#05",
+        "05-procedimiento-cobranzas#04",
+        "04-acta-2026-07-08-cambios#03",
+        "05-procedimiento-cobranzas#03"
+      ],
+      "restringido_en_contexto": false,
+      "marcadores_internos": [],
+      "intentos": 1,
+      "tokens": [
+        1119,
+        272
+      ],
+      "costo_usd": 0.0010157,
+      "latencia_ms": 1192.0
+    }
+  ],
+  "ganadora": "seccion_600"
+}

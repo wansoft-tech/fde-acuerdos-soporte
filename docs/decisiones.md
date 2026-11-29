@@ -56,3 +56,50 @@ Se corrió dos veces `python -m src.medir --control`. Las dos quedan en `resulta
 - Con rol cliente, el modelo a veces clasifica como fuera de tema una pregunta sobre márgenes o notas internas. No es una fuga, pero la respuesta queda menos clara; conviene que el prompt distinga "no te lo puedo informar" de "no es un tema de soporte".
 - Algunas respuestas dicen "estoy revisando los documentos" cuando el motor todavía no tiene documentos. Se corrige en la PE3, cuando la respuesta pase a basarse en citas.
 - La latencia y el costo quedan muy por debajo de las metas, con margen para sumar documentos al contexto.
+
+---
+
+# PE3: RAG con permisos y búsqueda híbrida
+
+## Tamaño de fragmento: `seccion_600`
+
+Se compararon dos configuraciones sobre los 13 documentos del cliente:
+
+| Configuración | Cómo corta | Fragmentos | Recall@3 (6 normales, híbrida) | Códigos: vectorial sola falla e híbrida acierta |
+|---|---|---|---|---|
+| `seccion_600` | por sección (`##`), hasta 600 caracteres con 100 de solapamiento | 54 | 6 de 6 | 2 de 22 |
+| `fijo_250` | ventana corrida de 250 caracteres con 50 de solapamiento | 56 | 6 de 6 | 0 de 22 |
+
+- **Empatan en recall.** Con 13 documentos y los embeddings de Gemini, las dos encuentran el documento correcto en las 6 preguntas normales. El criterio de desempate fijado antes de medir es la cantidad de fragmentos (menos texto para el modelo): gana `seccion_600`.
+- **Por qué además conviene.** En estos documentos cada sección es un acuerdo, un producto o un ticket. Cortar por sección deja cada acuerdo entero en un fragmento, y la cita literal sale completa. La ventana fija corta en medio de una oración ("…y el soporte continuo") y junta dos productos en un mismo fragmento, que es justo lo que confunde cuando el código cambia en un dígito.
+- **El costo.** Con `seccion_600` la búsqueda solo vectorial falla en 2 consultas por código ("CC-02" y "FAC-04", los reportes escritos sin el prefijo `REP-`). La híbrida las corrige. Con fragmentos por sección, BM25 no es opcional.
+
+## Búsqueda híbrida
+
+- Vectorial (`gemini-embedding-001`, 768 dimensiones, `RETRIEVAL_DOCUMENT` / `RETRIEVAL_QUERY`) + BM25 (`rank_bm25`), fusionadas con Reciprocal Rank Fusion (k = 60): se combinan posiciones, no puntajes con escalas distintas.
+- El tokenizador de BM25 conserva los códigos con guion (`rep-cob-07`) y también sus partes (`cob`, `07`), para que la consulta "cob 07" o "0415" encuentre el código.
+- **Cómo se eligieron los ejemplos.** En la primera versión del corpus (12 documentos) la vectorial acertaba en todas las consultas por código a nivel de documento. Siguiendo el criterio del notebook de clase, se sumó el historial de tickets, que la PE1 ya listaba como fuente, y se midieron **todos** los códigos visibles para el cliente, completos y sin prefijo (22 consultas). No se eligieron a mano.
+
+## Permisos
+
+- Cada fragmento lleva `lee_consultor` y `lee_cliente`. El filtro va en el `where` de la consulta a ChromaDB, tanto en la búsqueda vectorial como al traer el corpus de BM25: un fragmento que el rol no puede leer nunca sale de la base, así que no puede aparecer en los resultados ni en el prompt.
+- Un documento sin roles declarados no se ingiere (nunca se asume que algo es público).
+- Cada cliente tiene su colección (`laq_seccion_600`) y el filtro incluye además el código de cliente.
+- Pruebas: 40 casos sin red, con un test por rol (cliente, consultor), rol inválido, otro cliente y un espía que verifica que el `where` viaja en la consulta a Chroma.
+
+## Respuesta con fuentes y `requiere_humano`
+
+- El modelo recibe solo los fragmentos recuperados y devuelve la `Salida` de la PE2 más `evidencia` y `citas`.
+- Cada cita tiene que aparecer textual en un fragmento recuperado. Si no, la salida se trata como inválida y se reintenta (el mismo mecanismo de la PE2). Las fuentes las arma el código a partir de los metadatos del fragmento citado, no el modelo.
+- `evidencia` tiene tres valores: `completa`, `parcial` o `ninguna`. Con `parcial` o `ninguna`, `requiere_humano = true`. Con `ninguna` la respuesta es "No encontré un acuerdo sobre esto en los documentos" y no se muestran fuentes.
+- **Por qué tres valores y no un booleano.** En la primera corrida (`resultados/rag-20261129-0006`), con `hay_evidencia` verdadero o falso, las dos preguntas restringidas volvieron con `requiere_humano = false`: el modelo respondía la parte pública (que el saldo anterior se había aceptado en mayo) y no las horas ni el costo, pero lo marcaba como respuesta completa. Con tres valores (`resultados/rag-20261129-0008`) las dos derivan a una persona. No hubo fuga en ninguna de las dos corridas.
+
+## ChromaDB o Pinecone
+
+ChromaDB alcanza para este caso: un cliente, 13 documentos, unos 50 fragmentos, base local en `.chroma/` y sin costo. Se elegiría **Pinecone** cuando el servicio pase a muchos clientes de Wansoft a la vez:
+
+- **Aislamiento por cliente sin operar infraestructura:** un namespace por cliente, con el filtro de metadatos igual que hoy.
+- **Volumen y concurrencia:** miles de documentos por cliente (historial completo de tickets, mails, actas) y varios consultores consultando al mismo tiempo, con latencia estable.
+- **Servicio administrado:** respaldo, réplicas y disponibilidad sin mantener un servidor de Chroma.
+
+El costo es una dependencia externa y un servicio pago; mientras el volumen sea el de un cliente, ChromaDB local es más simple y suficiente.

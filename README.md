@@ -1,8 +1,13 @@
 # fde-acuerdos-soporte
 
-Asistente para las consultas de soporte que dependen de lo acordado con el cliente ("esto no funciona como acordamos", "¿esto entraba en el alcance?"). Trabajo del curso Forward Deployed Engineer de Coderhouse, de Tomás Berrotaran. Caso: Wansoft, partner de Odoo, con el cliente Distribuidora Las Acequias(`LAQ`).
+Asistente para las consultas de soporte que dependen de lo acordado con el cliente ("esto no funciona como acordamos", "¿esto entraba en el alcance?"). Trabajo del curso Forward Deployed Engineer de Coderhouse, de Tomás Berrotaran. Caso: Wansoft, partner de Odoo, con el cliente Distribuidora Las Acequias (`LAQ`).
 
-El repositorio crece en cada preentrega; cada una queda marcada con una etiqueta (`pe2`, `pe3`…).
+El repositorio crece en cada preentrega; cada una queda marcada con una etiqueta. Para ver una entrega tal como se presentó, abrí su etiqueta:
+
+| Preentrega | Etiqueta | Qué agrega |
+|---|---|---|
+| PE2 | [`pe2`](https://github.com/wansoft-tech/fde-acuerdos-soporte/tree/pe2) | Motor LLM base con contrato Pydantic, medición y manejo de errores |
+| PE3 | `pe3` | RAG con permisos por rol, búsqueda híbrida y respuestas con fuentes |
 
 ## PE2: motor LLM base
 
@@ -22,6 +27,46 @@ docs/             decisiones de la PE2 y ajustes a la PE1
 tests/            pruebas sin red (proveedor simulado)
 resultados/       salidas de cada medición
 ```
+
+## PE3: RAG con permisos y búsqueda híbrida
+
+El motor responde con los documentos del cliente (`docs_cliente/LAQ/`, 13 documentos, 3 solo para el consultor). Busca combinando vectores y BM25, filtra por rol en la consulta a la base y cita sus fuentes. Si no hay evidencia suficiente, devuelve `requiere_humano = true`.
+
+```
+docs_cliente/LAQ/   documentos del cliente con encabezado de metadatos (título, tipo, fecha, roles)
+src/rag/
+  documentos.py     lectura y limpieza; un documento sin roles no se ingiere
+  fragmentar.py     dos configuraciones: por sección (seccion_600) y ventana fija (fijo_250)
+  embeddings.py     gemini-embedding-001 con caché en disco, y un embebedor simulado para pruebas
+  ingestar.py       ingestar(carpeta) → colección de ChromaDB (un solo comando)
+  busqueda.py       buscar(consulta, usuario, k) → fragmentos; vectorial + BM25 + RRF con filtro por rol
+  responder.py      responder(entrada) → Salida + fuentes verificadas + requiere_humano
+  medir.py          recall@3, permisos, híbrida contra vectorial y respuestas
+data/preguntas_rag.json   10 preguntas de prueba con su documento esperado
+```
+
+```bash
+python -m src.rag.ingestar                       # ingiere las dos configuraciones de fragmentado
+python -m src.rag.busqueda --consulta "CC-02" --rol cliente --modo hibrida
+python -m src.rag.responder --consulta "¿El reporte de cobranzas por vendedor estaba en el alcance?" --rol consultor
+python -m src.rag.medir                          # medición completa (llama al modelo 10 veces)
+python -m src.rag.medir --sin-llm                # solo la búsqueda
+```
+
+La base de ChromaDB (`.chroma/`) y la caché de embeddings (`.cache/`) no se suben: se regeneran con la ingesta.
+
+**Resultado** (`resultados/rag-20261129-0008.md`, `seccion_600`):
+
+| Indicador | Resultado |
+|---|---|
+| Recall@3, 6 preguntas normales | 6 de 6 (híbrida y vectorial, en las dos configuraciones) |
+| Códigos donde la vectorial sola falla y la híbrida acierta | 2 de 22 (CC-02 y FAC-04) |
+| Cliente que recupera un documento restringido | 0 de 2 preguntas |
+| Respuestas normales con cita textual verificada | 6 de 6 |
+| Sin respuesta o restringidas con `requiere_humano = true` | 4 de 4 |
+| Marcadores internos en lo que ve el cliente | 0 |
+
+Las decisiones (tamaño de fragmento, por qué tres niveles de evidencia, ChromaDB o Pinecone) están en `docs/decisiones.md`.
 
 ## Cómo correrlo desde un clon limpio
 
