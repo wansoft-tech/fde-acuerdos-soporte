@@ -1,0 +1,38 @@
+$ python -m src.mcp_servidor.cliente --ticket 4602
+Servidor: sistema-tickets-laq (protocolo MCP 2025-11-25)
+
+Herramientas (3):
+
+- consultar_ticket(numero: integer)  [lectura]
+  Devuelve un ticket de soporte de LAQ con su estado, su clasificación actual (sin_clasificar, retrabajo o cambio_alcance), el documento y la cita que la respaldan, las horas cargadas y el historial de cambios de clasificación. Usala cuando la consulta nombra un ticket por su número. Si el ticket no existe, devuelve {"encontrado": false}.
+
+- listar_tickets(estado: abierto|en_curso|cerrado|todos)  [lectura]
+  Lista los tickets de soporte de LAQ con número, título, estado y clasificación. Usala para saber qué tickets hay o cuáles faltan clasificar; para ver el detalle de uno, usá consultar_ticket.
+
+- registrar_clasificacion(numero: integer, clasificacion: retrabajo|cambio_alcance, documento_respaldo: string, cita_respaldo: string, aprobado_por: string)  [ESCRITURA]
+  ESCRITURA en el sistema del cliente. Registra la clasificación de un ticket abierto como retrabajo o cambio de alcance, con el documento y la cita que la respaldan, y deja el cambio en el historial (quién y cuándo). Solo se ejecuta después de que un consultor lo apruebe. No sirve para tickets cerrados. Antes de usarla, buscá la evidencia con buscar_documentos.
+
+Llamada: consultar_ticket(numero=4602)
+{
+  "encontrado": true,
+  "numero": 4602,
+  "cliente": "LAQ",
+  "titulo": "Pedido de app para que los repartidores registren entregas",
+  "descripcion": "La empresa pide una aplicación para que los repartidores registren las entregas desde el celular con foto del remito firmado.",
+  "estado": "abierto",
+  "clasificacion": "cambio_alcance",
+  "documento_respaldo": "04-acta-2026-07-08-cambios",
+  "cita_respaldo": "La aplicación para repartidores no estaba en el alcance: el documento de alcance excluye los desarrollos para dispositivos móviles. Wansoft la cotiza aparte como cambio de alcance.",
+  "horas_cargadas": 0.0,
+  "creado": "2026-12-04",
+  "actualizado": "2026-12-26T23:34:14+00:00",
+  "historial": [
+    {
+      "anterior": "sin_clasificar",
+      "nueva": "cambio_alcance",
+      "documento_respaldo": "04-acta-2026-07-08-cambios",
+      "aprobado_por": "Tomás",
+      "fecha": "2026-12-26T23:34:14+00:00"
+    }
+  ]
+}

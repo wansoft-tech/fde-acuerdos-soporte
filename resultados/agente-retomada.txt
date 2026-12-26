@@ -1,0 +1,85 @@
+$ python -m src.agente.chat --thread retomada-4601 --mensaje "Clasificá el ticket 4601 según lo acordado con el cliente y registralo en el sistema."   # proceso 1
+[retomada-4601] Tomás (consultor): Clasificá el ticket 4601 según lo acordado con el cliente y registralo en el sistema.
+  1. decidir → consultar_ticket({"numero": 4601})
+     ejecutar_herramienta: consultar_ticket → {"encontrado": true, "numero": 4601, "cliente": "LAQ", "titulo": "Reporte de cobranzas sin las retenciones de un vendedor", "descripcion": "El vendedor de la...
+  2. decidir → buscar_documentos({"consulta": "reporte de cobranzas retenciones vendedor"})
+     ejecutar_herramienta: buscar_documentos → 4 fragmentos: 13-historial-tickets#08, 05-procedimiento-cobranzas#02, 01-alcance-implementacion#03, 01-alcance-implementacion#02
+  3. decidir → buscar_documentos({"consulta": "antes las veía ticket 4601"})
+     ejecutar_herramienta: buscar_documentos → 4 fragmentos: 13-historial-tickets#08, 07-ticket-4512#03, 07-ticket-4512#01, 13-historial-tickets#06
+  4. decidir → registrar_clasificacion({"clasificacion": "retrabajo", "cita_respaldo": "REP-COB-07: cobranzas por vendedor, con el detalle de recibos y retenciones de cada vendedor en el período elegido.", "numero": 4601, "documento_res...)  [ESCRITURA: requiere aprobación]
+  ⏸  pedir_aprobacion: se pausa y espera a una persona → registrar_clasificacion({"clasificacion": "retrabajo", "cita_respaldo": "REP-COB-07: cobranzas por vendedor, con el detalle de recibos y retenciones de cada vendedor en el período elegido.", "numero": 4601, "documento_respaldo": "01-alcance-implementacion"})
+
+Esperando aprobación: ¿Aprobás ejecutar registrar_clasificacion con estos parámetros?
+{
+  "clasificacion": "retrabajo",
+  "cita_respaldo": "REP-COB-07: cobranzas por vendedor, con el detalle de recibos y retenciones de cada vendedor en el período elegido.",
+  "numero": 4601,
+  "documento_respaldo": "01-alcance-implementacion"
+}
+
+$ python -m src.agente.chat --thread retomada-4601 --estado   # proceso 2: lo que quedó guardado
+{
+  "thread_id": "retomada-4601",
+  "usuario": {
+    "nombre": "Tomás",
+    "rol": "consultor",
+    "cliente": "LAQ"
+  },
+  "pasos": 4,
+  "mensajes": 8,
+  "pendiente_aprobacion": {
+    "herramienta": "registrar_clasificacion",
+    "parametros": {
+      "clasificacion": "retrabajo",
+      "cita_respaldo": "REP-COB-07: cobranzas por vendedor, con el detalle de recibos y retenciones de cada vendedor en el período elegido.",
+      "numero": 4601,
+      "documento_respaldo": "01-alcance-implementacion",
+      "aprobado_por": "Tomás"
+    },
+    "tool_call_id": "call_15550081012318214466"
+  },
+  "siguiente_nodo": [
+    "pedir_aprobacion"
+  ]
+}
+
+$ python -m src.agente.chat --thread retomada-4601 --aprobar --quien "Tomás"   # proceso 3: retoma el mismo thread
+[retomada-4601] retoma con la decisión: aprobar (Tomás)
+  ▶  pedir_aprobacion: APROBADA por Tomás
+     ejecutar_herramienta: registrar_clasificacion → {"registrado": true, "ticket": {"numero": 4601, "cliente": "LAQ", "titulo": "Reporte de cobranzas sin las retenciones de un vendedor", "descripcion": "El ven...
+  5. decidir → responder (sin más herramientas)
+     responder
+
+Respuesta (resuelto, 5 pasos):
+Encontré que el reporte de cobranzas por vendedor (`REP-COB-07`) forma parte del alcance inicial (`01-alcance-implementacion`) y debe incluir el detalle de recibos y retenciones. Como el reporte ya funcionaba y dejó de mostrar las retenciones desde noviembre, se trata de una corrección sin cargo.
+
+Clasifiqué el ticket **4601** como **retrabajo** y lo registré en el sistema.
+
+- **Documento:** `01-alcance-implementacion`
+- **Cita:** "REP-COB-07: cobranzas por vendedor, con el detalle de recibos y retenciones de cada vendedor en el período elegido."
+
+$ python -m src.mcp_servidor.cliente --ticket 4601   # el sistema del cliente después
+Llamada: consultar_ticket(numero=4601)
+{
+  "encontrado": true,
+  "numero": 4601,
+  "cliente": "LAQ",
+  "titulo": "Reporte de cobranzas sin las retenciones de un vendedor",
+  "descripcion": "El vendedor de la zona Este dice que el reporte de cobranzas por vendedor no le muestra las retenciones desde el cierre de noviembre. Antes las veía.",
+  "estado": "abierto",
+  "clasificacion": "retrabajo",
+  "documento_respaldo": "01-alcance-implementacion",
+  "cita_respaldo": "REP-COB-07: cobranzas por vendedor, con el detalle de recibos y retenciones de cada vendedor en el período elegido.",
+  "horas_cargadas": 0.0,
+  "creado": "2026-12-02",
+  "actualizado": "2026-12-26T23:34:49+00:00",
+  "historial": [
+    {
+      "anterior": "sin_clasificar",
+      "nueva": "retrabajo",
+      "documento_respaldo": "01-alcance-implementacion",
+      "aprobado_por": "Tomás",
+      "fecha": "2026-12-26T23:34:49+00:00"
+    }
+  ]
+}

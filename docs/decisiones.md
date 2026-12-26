@@ -103,3 +103,33 @@ ChromaDB alcanza para este caso: un cliente, 13 documentos, unos 50 fragmentos, 
 - **Servicio administrado:** respaldo, réplicas y disponibilidad sin mantener un servidor de Chroma.
 
 El costo es una dependencia externa y un servicio pago; mientras el volumen sea el de un cliente, ChromaDB local es más simple y suficiente.
+
+---
+
+# PE4: agente con LangGraph, MCP y aprobación humana
+
+## Por qué un agente y no un flujo fijo
+
+Las consultas de soporte que dependen de lo acordado no siguen un orden único. "¿El REP-COB-07 estaba en el alcance?" se resuelve solo con documentos; "¿en qué estado está el 4604?" solo con el sistema; "clasificá el 4602" necesita las dos cosas y después una escritura; "revisá los tickets abiertos" necesita recorrer varios. Un flujo fijo (buscar → responder) obliga a hacer siempre todos los pasos o a escribir una rama por tipo de consulta. El agente elige la herramienta en cada paso según lo que ya encontró, y el grafo le pone los límites: cuántos pasos puede dar, qué herramientas tiene según el rol y qué acciones necesitan a una persona.
+
+## Qué acciones exigen aprobación y por qué
+
+- **`registrar_clasificacion` siempre pasa por aprobación.** Es la única que escribe en el sistema del cliente, y la clasificación decide si el arreglo se hace sin cargo (retrabajo) o se cotiza (cambio de alcance): tiene efecto económico y en la relación con el cliente. Es la historia H2 de la PE1: el ticket queda como propuesta hasta que el consultor lo aprueba, y el sistema guarda quién lo aprobó y cuándo.
+- **Las lecturas no** (`buscar_documentos`, `consultar_ticket`, `listar_tickets`): no cambian nada y frenarlas haría el agente inútil.
+- **Antes de molestar a la persona**, el grafo verifica que la cita esté textual en un fragmento que `buscar_documentos` devolvió en esa conversación. Una clasificación sin respaldo verificable ni siquiera llega a pedir aprobación: el error vuelve al modelo.
+- **`aprobado_por` lo completa el grafo** con quien aprobó, no el modelo.
+- **El rol cliente no recibe herramientas del sistema ni de escritura**: solo `buscar_documentos`, con el filtro de permisos de la PE3. Las herramientas se arman según el usuario del estado, que fija la aplicación, no el modelo.
+
+## Cómo se eligió el límite de pasos
+
+Un paso es una vuelta por `decidir` (una llamada al modelo). En las conversaciones de ejemplo, una consulta se resolvió en 2 pasos (buscar, responder) y una acción en 3 o 4 (consultar el ticket, buscar el respaldo, a veces una segunda búsqueda, pedir la escritura; después de aprobar, responder). El límite por defecto es **6**: deja margen para una búsqueda más o una corrección después de un bloqueo, y corta antes de que un agente en bucle gaste llamadas sin avanzar. Se configura por conversación (`max_pasos` en la configuración del thread o `MAX_PASOS`). Al llegar al límite, el agente no llama más al modelo, no ejecuta nada pendiente y responde qué alcanzó a hacer.
+
+## Servidor MCP propio
+
+- Tres herramientas con parámetros tipados (enteros con rango, valores cerrados con `Literal`, textos con largo mínimo) y anotaciones MCP de lectura y escritura.
+- Las descripciones dicen cuándo usar cada una y qué devuelven; la de escritura empieza con "ESCRITURA" y pide buscar la evidencia antes.
+- El sistema del cliente es una base SQLite (`src/sistema/tickets.py`). El servidor solo llama a esas funciones: en la PE5 se reemplaza el sistema por la integración real sin cambiar el contrato de las herramientas.
+
+## Estado persistente
+
+El checkpointer es SQLite (`.estado/checkpoints.sqlite`). Cuando el grafo se pausa para pedir aprobación, el proceso termina y el estado queda guardado; otro proceso lo retoma con el mismo `thread_id` y la decisión de la persona.

@@ -11,3 +11,7 @@ __pycache__/
 # Base vectorial y caché de embeddings (se regeneran con python -m src.rag.ingestar)
 .chroma/
 .cache/
+
+# Sistema simulado y estado del agente (se regeneran)
+data/sistema_laq.sqlite
+.estado/

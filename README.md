@@ -7,7 +7,8 @@ El repositorio crece en cada preentrega; cada una queda marcada con una etiqueta
 | Preentrega | Etiqueta | Qué agrega |
 |---|---|---|
 | PE2 | [`pe2`](https://github.com/wansoft-tech/fde-acuerdos-soporte/tree/pe2) | Motor LLM base con contrato Pydantic, medición y manejo de errores |
-| PE3 | `pe3` | RAG con permisos por rol, búsqueda híbrida y respuestas con fuentes |
+| PE3 | [`pe3`](https://github.com/wansoft-tech/fde-acuerdos-soporte/tree/pe3) | RAG con permisos por rol, búsqueda híbrida y respuestas con fuentes |
+| PE4 | `pe4` | Agente con LangGraph, servidor MCP propio y aprobación humana |
 
 ## PE2: motor LLM base
 
@@ -27,6 +28,36 @@ docs/             decisiones de la PE2 y ajustes a la PE1
 tests/            pruebas sin red (proveedor simulado)
 resultados/       salidas de cada medición
 ```
+
+## PE4: agente con LangGraph, MCP y aprobación humana
+
+El agente decide en cada paso entre buscar en los documentos (el RAG de la PE3), consultar el sistema de tickets del cliente o registrar una clasificación. La escritura se pausa con `interrupt` hasta que una persona la aprueba o la rechaza. El estado se guarda en SQLite: una conversación pausada se retoma desde otro proceso con el mismo `thread_id`.
+
+```
+src/sistema/tickets.py        sistema del cliente simulado (SQLite): tickets e historial de clasificaciones
+src/mcp_servidor/servidor.py  servidor MCP: consultar_ticket, listar_tickets (lectura), registrar_clasificacion (escritura)
+src/mcp_servidor/cliente.py   script cliente: lista las herramientas y llama a una
+src/agente/herramientas.py    buscar_documentos (RAG con el rol del usuario) + herramientas MCP según el rol
+src/agente/grafo.py           grafo: decidir, ejecutar_herramienta, pedir_aprobacion, responder
+src/agente/chat.py            conversación con traza; pausar, ver el estado y retomar
+src/agente/ejemplos.py        las 5 conversaciones de ejemplo
+docs/grafo-agente.md          diagrama del grafo en Mermaid
+```
+
+```bash
+python -m src.sistema.tickets --reiniciar        # datos iniciales del sistema simulado
+python -m src.mcp_servidor.cliente               # lista las herramientas MCP y llama a consultar_ticket
+python -m src.agente.ejemplos                    # 5 conversaciones con su traza (resultados/agente-ejemplos-*.md)
+
+# una conversación que se pausa y se retoma en otro proceso
+python -m src.agente.chat --thread t1 --mensaje "Clasificá el ticket 4601 según lo acordado y registralo"
+python -m src.agente.chat --thread t1 --estado
+python -m src.agente.chat --thread t1 --aprobar --quien "Tomás"      # o --rechazar --motivo "..."
+
+python -m src.agente.grafo --mermaid             # diagrama del grafo
+```
+
+`--max-pasos N` cambia el límite de pasos de una conversación (por defecto 6). Las decisiones de la PE4 están en `docs/decisiones.md`.
 
 ## PE3: RAG con permisos y búsqueda híbrida
 
