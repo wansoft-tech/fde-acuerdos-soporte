@@ -114,6 +114,7 @@ Las consultas de soporte que dependen de lo acordado no siguen un orden único. 
 
 ## Qué acciones exigen aprobación y por qué
 
+- **La regla vive en el servidor, no en una lista del grafo.** Toda herramienta que el servidor MCP no marque como de solo lectura (`readOnlyHint`) se trata como escritura y pausa el grafo: una herramienta de escritura nueva queda protegida por defecto (hay una prueba para eso).
 - **`registrar_clasificacion` siempre pasa por aprobación.** Es la única que escribe en el sistema del cliente, y la clasificación decide si el arreglo se hace sin cargo (retrabajo) o se cotiza (cambio de alcance): tiene efecto económico y en la relación con el cliente. Es la historia H2 de la PE1: el ticket queda como propuesta hasta que el consultor lo aprueba, y el sistema guarda quién lo aprobó y cuándo.
 - **Las lecturas no** (`buscar_documentos`, `consultar_ticket`, `listar_tickets`): no cambian nada y frenarlas haría el agente inútil.
 - **Antes de molestar a la persona**, el grafo verifica que la cita esté textual en un fragmento que `buscar_documentos` devolvió en esa conversación. Una clasificación sin respaldo verificable ni siquiera llega a pedir aprobación: el error vuelve al modelo.
@@ -125,6 +126,9 @@ Las consultas de soporte que dependen de lo acordado no siguen un orden único. 
 Un paso es una vuelta por `decidir` (una llamada al modelo). En las conversaciones de ejemplo, una consulta se resolvió en 2 pasos (buscar, responder) y una acción en 3 o 4 (consultar el ticket, buscar el respaldo, a veces una segunda búsqueda, pedir la escritura; después de aprobar, responder). El límite por defecto es **6**: deja margen para una búsqueda más o una corrección después de un bloqueo, y corta antes de que un agente en bucle gaste llamadas sin avanzar. Se configura por conversación (`max_pasos` en la configuración del thread o `MAX_PASOS`). Al llegar al límite, el agente no llama más al modelo, no ejecuta nada pendiente y responde qué alcanzó a hacer.
 
 ## Servidor MCP propio
+
+- **`buscar_documentos` queda fuera del servidor MCP, a propósito.** El RAG filtra por el rol del usuario (PE3). Si fuera una herramienta MCP, el rol tendría que viajar como parámetro, y los parámetros los completa el modelo: una consulta podría pedir `rol=consultor`. Como herramienta del agente, el rol lo toma del estado, que fija la aplicación. El servidor MCP expone el sistema del cliente, que es lo que en la PE5 pasa a ser legacy.
+- Un recurso MCP de solo lectura (`tickets://sin-clasificar`) da contexto sin pasar por una herramienta.
 
 - Tres herramientas con parámetros tipados (enteros con rango, valores cerrados con `Literal`, textos con largo mínimo) y anotaciones MCP de lectura y escritura.
 - Las descripciones dicen cuándo usar cada una y qué devuelven; la de escritura empieza con "ESCRITURA" y pide buscar la evidencia antes.

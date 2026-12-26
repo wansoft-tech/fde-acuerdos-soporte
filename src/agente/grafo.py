@@ -21,7 +21,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.types import interrupt
 
-from src.agente.herramientas import HERRAMIENTAS_DE_ESCRITURA
+from src.agente.herramientas import es_escritura
 from src.prompts import PROMPT_AGENTE, PROMPT_AGENTE_CLIENTE_EXTRA
 
 MAX_PASOS_POR_DEFECTO = int(os.environ.get("MAX_PASOS", "6"))
@@ -51,6 +51,7 @@ def crear_modelo():
 def construir_grafo(herramientas: list[BaseTool], modelo=None, checkpointer=None, max_pasos: int | None = None):
     """Arma el grafo. El modelo y las herramientas se inyectan: en las pruebas son simulados."""
     por_nombre = {h.name: h for h in herramientas}
+    escrituras = {h.name for h in herramientas if es_escritura(h)}
     modelo_con_herramientas = (modelo or crear_modelo()).bind_tools(herramientas)
     limite = max_pasos or MAX_PASOS_POR_DEFECTO
 
@@ -67,11 +68,13 @@ def construir_grafo(herramientas: list[BaseTool], modelo=None, checkpointer=None
         except Exception as exc:  # límite de uso, sin conexión, clave inválida: se cierra con un mensaje claro
             return {"cierre": "error_modelo", "rechazo": {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}}
         cambios: dict[str, Any] = {"mensajes": [ai], "pasos": estado.get("pasos", 0) + 1}
-        escritura = [tc for tc in ai.tool_calls if tc["name"] in HERRAMIENTAS_DE_ESCRITURA]
+        escritura = [tc for tc in ai.tool_calls if tc["name"] in escrituras]
         cambios["bloqueo"] = None
         if escritura:
             tc = escritura[0]
-            problema = verificar_respaldo(estado["mensajes"], tc["args"])
+            # Las escrituras que se apoyan en un documento (las que llevan cita_respaldo) se verifican antes.
+            lleva_cita = "cita_respaldo" in (por_nombre[tc["name"]].args if tc["name"] in por_nombre else {})
+            problema = verificar_respaldo(estado["mensajes"], tc["args"]) if lleva_cita else None
             if problema:
                 # No se molesta a la persona con una acción sin respaldo: el error vuelve al modelo.
                 cambios["bloqueo"] = problema
@@ -119,7 +122,7 @@ def construir_grafo(herramientas: list[BaseTool], modelo=None, checkpointer=None
         resultados = []
         for tc in ai.tool_calls:
             args = dict(tc["args"])
-            if tc["name"] in HERRAMIENTAS_DE_ESCRITURA:
+            if tc["name"] in escrituras:
                 # Defensa adicional: una escritura sin aprobación registrada no se ejecuta nunca.
                 if not (pendiente.get("aprobado") and pendiente.get("tool_call_id") == tc["id"]):
                     motivo = estado.get("bloqueo") or "Falta la aprobación de una persona."

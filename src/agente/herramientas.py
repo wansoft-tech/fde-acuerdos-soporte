@@ -11,8 +11,11 @@ from src.contratos import Rol, Usuario
 from src.rag.busqueda import buscar
 from src.sistema.tickets import RAIZ
 
-# Herramientas que cambian el sistema del cliente: siempre pasan por aprobación humana.
-HERRAMIENTAS_DE_ESCRITURA = {"registrar_clasificacion"}
+def es_escritura(herramienta: BaseTool) -> bool:
+    """Toda herramienta que no esté marcada como de solo lectura se trata como escritura y pasa por
+    aprobación humana. La marca sale de las anotaciones MCP del servidor (readOnlyHint): una herramienta
+    de escritura nueva queda protegida sin tocar el grafo."""
+    return (herramienta.metadata or {}).get("readOnlyHint") is not True
 
 
 class ArgsBuscar(BaseModel):
@@ -34,6 +37,7 @@ def crear_buscar_documentos(usuario: Usuario, k: int = 4, coleccion=None, embebe
                      "productos, tickets e historial) lo que se acordó sobre un tema. Devuelve hasta 4 fragmentos con "
                      "documento, fragmento_id, sección y texto. Usala antes de afirmar qué se acordó o de clasificar."),
         args_schema=ArgsBuscar,
+        metadata={"readOnlyHint": True},
     )
 
 

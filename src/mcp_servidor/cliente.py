@@ -33,6 +33,8 @@ async def probar(numero: int) -> None:
                                    for n, p in h.inputSchema.get("properties", {}).items())
                 print(f"\n- {h.name}({params})  [{tipo}]")
                 print("  " + " ".join(h.description.split()))
+            recursos = (await sesion.list_resources()).resources
+            print(f"\nRecursos ({len(recursos)}): " + ", ".join(f"{r.uri} ({r.description})" for r in recursos))
             print(f"\nLlamada: consultar_ticket(numero={numero})")
             resultado = await sesion.call_tool("consultar_ticket", {"numero": numero})
             datos = resultado.structuredContent or json.loads(resultado.content[0].text)

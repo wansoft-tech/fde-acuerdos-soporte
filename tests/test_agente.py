@@ -59,9 +59,11 @@ def herramientas_falsas():
         return {"registrado": True, "ticket": tickets.registrar_clasificacion(
             numero, clasificacion, documento_respaldo, cita_respaldo, aprobado_por)}
 
-    return [StructuredTool.from_function(coroutine=buscar_documentos, name="buscar_documentos", description="RAG"),
+    # Como en el servidor MCP: la lectura lleva readOnlyHint=True; la escritura no.
+    return [StructuredTool.from_function(coroutine=buscar_documentos, name="buscar_documentos", description="RAG",
+                                         metadata={"readOnlyHint": True}),
             StructuredTool.from_function(coroutine=registrar_clasificacion, name="registrar_clasificacion",
-                                         description="escritura")]
+                                         description="escritura", metadata={"readOnlyHint": False})]
 
 
 REGISTRO = {"numero": 4602, "clasificacion": "cambio_alcance", "documento_respaldo": "04-acta-2026-07-08-cambios",
@@ -194,4 +196,19 @@ def test_si_el_modelo_falla_cierra_con_mensaje_claro_y_no_ejecuta_nada():
     grafo = construir_grafo(herramientas_falsas(), ModeloQueFalla([]), InMemorySaver())
     estado = correr(grafo, estado_inicial("Clasificá el 4602", USUARIO))
     assert estado.values["cierre"] == "error_modelo" and "429" in estado.values["mensajes"][-1].text
+    assert tickets.consultar_ticket(4602)["clasificacion"] == "sin_clasificar"
+
+
+def test_una_herramienta_sin_marca_de_lectura_se_trata_como_escritura():
+    """Una herramienta nueva sin readOnlyHint=True queda protegida por defecto."""
+    async def borrar_ticket(numero: int) -> str:
+        tickets.reiniciar()
+        return "borrado"
+
+    nueva = StructuredTool.from_function(coroutine=borrar_ticket, name="borrar_ticket", description="nueva")
+    pide = AIMessage("", tool_calls=[{"name": "borrar_ticket", "args": {"numero": 4602}, "id": "c1"}])
+    grafo = construir_grafo(herramientas_falsas() + [nueva], ModeloGuionado([pide, AIMessage("No.")]), InMemorySaver())
+    estado = correr(grafo, estado_inicial("Borrá el 4602", USUARIO))
+    assert estado.next == ("pedir_aprobacion",)  # se pausó: no corrió sin permiso
+    assert estado.values["pendiente_aprobacion"]["herramienta"] == "borrar_ticket"
     assert tickets.consultar_ticket(4602)["clasificacion"] == "sin_clasificar"

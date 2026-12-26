@@ -62,3 +62,11 @@ def test_llamar_herramientas_del_servidor():
                                             "documento_respaldo": "07-ticket-4512", "cita_respaldo": "una cita textual",
                                             "aprobado_por": "Laura"})
     assert r["registrado"] is False and "cerrado" in r["motivo"]
+
+
+def test_recurso_de_solo_lectura_con_los_tickets_sin_clasificar():
+    recursos = asyncio.run(mcp.list_resources())
+    assert [str(r.uri) for r in recursos] == ["tickets://sin-clasificar"]
+    contenido = asyncio.run(mcp.read_resource("tickets://sin-clasificar"))
+    numeros = {t["numero"] for t in json.loads(list(contenido)[0].content)}
+    assert numeros == {4601, 4602, 4603, 4604}

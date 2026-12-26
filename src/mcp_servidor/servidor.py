@@ -69,5 +69,12 @@ def registrar_clasificacion(
     return {"registrado": True, "ticket": ticket}
 
 
+@mcp.resource("tickets://sin-clasificar", name="tickets_sin_clasificar", mime_type="application/json",
+              description="Tickets abiertos o en curso que todavía no tienen clasificación. Solo lectura.")
+def tickets_sin_clasificar() -> list[dict]:
+    return [t for t in tickets.listar_tickets("todos")
+            if t["estado"] != "cerrado" and t["clasificacion"] == "sin_clasificar"]
+
+
 if __name__ == "__main__":
     mcp.run()  # stdio
