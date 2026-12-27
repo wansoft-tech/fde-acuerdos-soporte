@@ -57,7 +57,7 @@ python -m src.agente.chat --thread t1 --aprobar --quien "Tomás"      # o --rech
 python -m src.agente.grafo --mermaid             # diagrama del grafo
 ```
 
-`--max-pasos N` cambia el límite de pasos de una conversación (por defecto 6). Las decisiones de la PE4 están en `docs/decisiones.md`.
+`--max-pasos N` cambia el límite de pasos de una conversación (por defecto 8). Las decisiones de la PE4 están en `docs/decisiones.md`.
 
 ## PE3: RAG con permisos y búsqueda híbrida
 

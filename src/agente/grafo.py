@@ -24,7 +24,7 @@ from langgraph.types import interrupt
 from src.agente.herramientas import es_escritura
 from src.prompts import PROMPT_AGENTE, PROMPT_AGENTE_CLIENTE_EXTRA
 
-MAX_PASOS_POR_DEFECTO = int(os.environ.get("MAX_PASOS", "6"))
+MAX_PASOS_POR_DEFECTO = int(os.environ.get("MAX_PASOS", "8"))
 
 
 class Estado(TypedDict, total=False):

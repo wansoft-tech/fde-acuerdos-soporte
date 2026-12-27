@@ -125,7 +125,9 @@ Las consultas de soporte que dependen de lo acordado no siguen un orden único. 
 
 ## Cómo se eligió el límite de pasos
 
-Un paso es una vuelta por `decidir` (una llamada al modelo). En las conversaciones de ejemplo, una consulta se resolvió en 2 pasos (buscar, responder) y una acción en 3 o 4 (consultar el ticket, buscar el respaldo, a veces una segunda búsqueda, pedir la escritura; después de aprobar, responder). El límite por defecto es **6**: deja margen para una búsqueda más o una corrección después de un bloqueo, y corta antes de que un agente en bucle gaste llamadas sin avanzar. Se configura por conversación (`max_pasos` en la configuración del thread o `MAX_PASOS`). Al llegar al límite, el agente no llama más al modelo, no ejecuta nada pendiente y responde qué alcanzó a hacer.
+Un paso es una vuelta por `decidir` (una llamada al modelo). En las conversaciones de ejemplo finales (`resultados/agente-ejemplos-20261227-0013.md`), una consulta se resolvió en 2 pasos (buscar o consultar, y responder) y una acción en 5: consultar el ticket, buscar el acuerdo, revisar antecedentes, pedir la escritura y, después de la decisión, responder. Con la primera versión de las descripciones una acción llevaba 3 o 4; revisar antecedentes sumó un paso.
+
+El límite por defecto es **8**: deja margen para una búsqueda más o una corrección después de un bloqueo (cita no textual, respaldo que no es un acuerdo) y corta antes de que un agente en bucle gaste llamadas sin avanzar. Era 6 hasta que la medición mostró que una acción ya usaba 5. Se configura por conversación (`--max-pasos`, `max_pasos` en la configuración del thread, o `MAX_PASOS`). Al llegar al límite, el agente no llama más al modelo, no ejecuta nada pendiente y responde qué alcanzó a hacer; la conversación 5 lo muestra con un máximo de 2.
 
 ## Servidor MCP propio
 
