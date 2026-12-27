@@ -59,7 +59,7 @@ def test_llamar_herramientas_del_servidor():
     assert _llamar("consultar_ticket", {"numero": 1234})["encontrado"] is False
     assert {t["numero"] for t in _llamar("listar_tickets", {"estado": "abierto"})} == {4601, 4602, 4603}
     r = _llamar("registrar_clasificacion", {"numero": 4512, "clasificacion": "retrabajo",
-                                            "documento_respaldo": "07-ticket-4512", "cita_respaldo": "una cita textual",
+                                            "documento_respaldo": "01-alcance-implementacion", "cita_respaldo": "una cita textual",
                                             "aprobado_por": "Laura"})
     assert r["registrado"] is False and "cerrado" in r["motivo"]
 
@@ -78,3 +78,23 @@ def test_las_descripciones_llevan_a_revisar_antecedentes_antes_de_clasificar():
     assert "historial" in escritura and 'listar_tickets(estado="cerrado")' in escritura and "NO la uses" in escritura
     assert "antecedente" in herramientas["listar_tickets"]
     assert "historial de tickets" in herramientas["consultar_ticket"]
+
+
+def test_solo_acepta_como_respaldo_documentos_de_acuerdo():
+    from src.mcp_servidor.servidor import DOCUMENTOS_DE_ACUERDO
+
+    esquema = {h.name: h for h in asyncio.run(mcp.list_tools())}["registrar_clasificacion"].inputSchema
+    permitidos = esquema["properties"]["documento_respaldo"]["enum"]
+    assert permitidos == list(DOCUMENTOS_DE_ACUERDO)
+    assert "01-alcance-implementacion" in permitidos and "04-acta-2026-07-08-cambios" in permitidos
+    for no_acuerdo in ("13-historial-tickets", "07-ticket-4512", "09-notas-internas-cuenta", "11-propuesta-economica"):
+        assert no_acuerdo not in permitidos
+
+
+@pytest.mark.parametrize("documento", ["13-historial-tickets", "07-ticket-4512", "documento-inventado"])
+def test_el_servidor_rechaza_respaldos_que_no_son_acuerdos(documento):
+    with pytest.raises(Exception):
+        asyncio.run(mcp.call_tool("registrar_clasificacion", {
+            "numero": 4601, "clasificacion": "retrabajo", "documento_respaldo": documento,
+            "cita_respaldo": "Un vendedor no veía las retenciones en su reporte de cobranzas.", "aprobado_por": "Laura"}))
+    assert tickets.consultar_ticket(4601)["clasificacion"] == "sin_clasificar"

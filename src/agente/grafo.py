@@ -74,7 +74,9 @@ def construir_grafo(herramientas: list[BaseTool], modelo=None, checkpointer=None
             tc = escritura[0]
             # Las escrituras que se apoyan en un documento (las que llevan cita_respaldo) se verifican antes.
             lleva_cita = "cita_respaldo" in (por_nombre[tc["name"]].args if tc["name"] in por_nombre else {})
-            problema = verificar_respaldo(estado["mensajes"], tc["args"]) if lleva_cita else None
+            problema = validar_argumentos(por_nombre.get(tc["name"]), tc["args"])
+            if problema is None and lleva_cita:
+                problema = verificar_respaldo(estado["mensajes"], tc["args"])
             if problema:
                 # No se molesta a la persona con una acción sin respaldo: el error vuelve al modelo.
                 cambios["bloqueo"] = problema
@@ -175,6 +177,31 @@ def construir_grafo(herramientas: list[BaseTool], modelo=None, checkpointer=None
     grafo.add_edge("ejecutar_herramienta", "decidir")
     grafo.add_edge("responder", END)
     return grafo.compile(checkpointer=checkpointer)
+
+
+def _propiedades_y_requeridos(herramienta: BaseTool) -> tuple[dict, list]:
+    esquema = herramienta.args_schema
+    if isinstance(esquema, dict):  # herramientas MCP: el esquema JSON del servidor
+        return esquema.get("properties", {}), esquema.get("required", [])
+    json_schema = esquema.model_json_schema() if esquema is not None else {}
+    return json_schema.get("properties", {}), json_schema.get("required", [])
+
+
+def validar_argumentos(herramienta: BaseTool | None, args: dict) -> str | None:
+    """Antes de pedir aprobación: que no falten parámetros obligatorios y que los valores cerrados (enum)
+    sean de los permitidos. No se le pide a una persona que apruebe algo que el servidor va a rechazar."""
+    if herramienta is None:
+        return "La herramienta no existe para este usuario."
+    propiedades, requeridos = _propiedades_y_requeridos(herramienta)
+    faltan = [r for r in requeridos if r not in args and r != "aprobado_por"]
+    if faltan:
+        return f"Faltan parámetros obligatorios: {', '.join(faltan)}."
+    for nombre, valor in args.items():
+        prop = propiedades.get(nombre, {})
+        permitidos = prop.get("enum") or ([prop["const"]] if "const" in prop else None)
+        if permitidos is not None and valor not in permitidos:
+            return f"{nombre}={valor!r} no está permitido. Valores válidos: {', '.join(map(str, permitidos))}."
+    return None
 
 
 def _normalizar(texto: str) -> str:

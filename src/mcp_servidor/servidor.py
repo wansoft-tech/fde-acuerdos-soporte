@@ -15,7 +15,15 @@ from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
+from src.rag.documentos import leer_carpeta
 from src.sistema import tickets
+
+# Una clasificación se respalda en lo que se ACORDÓ con el cliente. Los tickets y el historial son
+# antecedentes, no acuerdos; los documentos internos de Wansoft el cliente nunca los firmó.
+TIPOS_DE_ACUERDO = ("alcance", "acta", "procedimiento", "catalogo", "maestro_productos")
+DOCUMENTOS_DE_ACUERDO = tuple(sorted(
+    d.id for d in leer_carpeta(tickets.RAIZ / "docs_cliente" / "LAQ") if d.tipo in TIPOS_DE_ACUERDO))
+DocumentoDeAcuerdo = Literal[DOCUMENTOS_DE_ACUERDO]
 
 mcp = FastMCP("sistema-tickets-laq", log_level="WARNING")
 
@@ -55,9 +63,10 @@ def registrar_clasificacion(
     clasificacion: Literal["retrabajo", "cambio_alcance"] = Field(
         description="retrabajo: algo aceptado dejó de funcionar y se corrige sin cargo. "
                     "cambio_alcance: algo que no estaba acordado y se cotiza."),
-    documento_respaldo: str = Field(
-        description="Id del documento del cliente que respalda la clasificación, tal como lo devolvió "
-                    "buscar_documentos (por ejemplo 01-alcance-implementacion).", min_length=3),
+    documento_respaldo: DocumentoDeAcuerdo = Field(
+        description="Id del documento de ACUERDO que respalda la clasificación (alcance, actas, procedimiento, "
+                    "catálogo de desarrollos o maestro de productos), tal como lo devolvió buscar_documentos. "
+                    "No se aceptan tickets, el historial de tickets ni documentos internos."),
     cita_respaldo: str = Field(
         description="Frase copiada textual del documento que justifica la clasificación.", min_length=10),
     aprobado_por: str = Field(description="Nombre de la persona que aprobó el registro.", min_length=2),
@@ -71,6 +80,9 @@ def registrar_clasificacion(
     2. buscar_documentos con el tema del ticket, para encontrar el acuerdo (alcance, acta, catálogo).
     3. Antecedentes: buscar_documentos con el tema y la palabra "historial", y listar_tickets(estado="cerrado"),
        para ver si un caso parecido ya pasó y cómo se resolvió.
+
+    El respaldo (documento y cita) tiene que salir de un documento de acuerdo. Un antecedente del historial
+    sirve para decidir, pero no es respaldo: si el único apoyo es un ticket anterior, no la uses.
 
     Si un caso parecido se resolvió sin cambios en el sistema (un filtro mal puesto, un error de uso, una regla
     que funcionaba bien), NO la uses: respondé con ese antecedente y sugerí revisarlo con el cliente antes de

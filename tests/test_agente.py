@@ -212,3 +212,32 @@ def test_una_herramienta_sin_marca_de_lectura_se_trata_como_escritura():
     assert estado.next == ("pedir_aprobacion",)  # se pausó: no corrió sin permiso
     assert estado.values["pendiente_aprobacion"]["herramienta"] == "borrar_ticket"
     assert tickets.consultar_ticket(4602)["clasificacion"] == "sin_clasificar"
+
+
+def test_respaldo_fuera_de_los_valores_permitidos_no_llega_a_pedir_aprobacion():
+    """Si el esquema de la herramienta limita documento_respaldo, el grafo lo valida antes de molestar a la persona."""
+    from typing import Literal
+
+    from pydantic import BaseModel
+
+    class Args(BaseModel):
+        numero: int
+        clasificacion: Literal["retrabajo", "cambio_alcance"]
+        documento_respaldo: Literal["04-acta-2026-07-08-cambios"]
+        cita_respaldo: str
+        aprobado_por: str
+
+    async def registrar(**kwargs) -> str:
+        return "no debería ejecutarse"
+
+    escritura = StructuredTool.from_function(coroutine=registrar, name="registrar_clasificacion",
+                                             description="escritura", args_schema=Args, metadata={"readOnlyHint": False})
+    lectura = herramientas_falsas()[0]
+    con_historial = {**REGISTRO, "documento_respaldo": "13-historial-tickets"}
+    modelo = ModeloGuionado([llamada("buscar_documentos", {"consulta": "app"}, 1),
+                             llamada("registrar_clasificacion", con_historial, 2), AIMessage("No pude registrarlo.")])
+    grafo = construir_grafo([lectura, escritura], modelo, InMemorySaver())
+    estado = correr(grafo, estado_inicial("Clasificá el 4602", USUARIO))
+    assert estado.next == ()
+    bloqueo = [m for m in estado.values["mensajes"] if getattr(m, "name", None) == "registrar_clasificacion"][0]
+    assert "no está permitido" in bloqueo.content

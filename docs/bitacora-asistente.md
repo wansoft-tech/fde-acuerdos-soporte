@@ -14,8 +14,9 @@ El servidor MCP, el agente y las pruebas se construyeron con Claude Code como as
 - **Resultado medido (dos corridas del caso 4601):** en las dos el agente revisó los tickets cerrados y el historial, y encontró el 4490 (antes no lo hacía). En una no registró nada y explicó el antecedente; en la otra igual propuso retrabajo usando el texto del 4490 como cita, y quedó frenado en la aprobación humana. La descripción mejora el proceso, pero no garantiza la decisión.
 
 ### Prompt 3
-- **Qué pedí:** _(pendiente)_
-- **Qué devolvió y qué usé:**
+- **Qué pedí:** "Hacé que registrar_clasificacion solo acepte como respaldo documentos de acuerdo." En una corrida del prompt 2 el agente había usado como respaldo el texto de un ticket del historial.
+- **Qué devolvió y qué usé:** en el servidor MCP, `documento_respaldo` pasó a ser un valor cerrado con los 7 documentos de acuerdo (alcance, actas, procedimiento, catálogo y maestro de productos), calculado de los metadatos de los documentos; quedan afuera los tickets, el historial y los documentos internos. El modelo ve la lista en el esquema y el servidor rechaza cualquier otro valor. En el grafo, antes de pedir aprobación se validan los argumentos contra el esquema, para que nadie apruebe una llamada que el servidor va a rechazar. Se agregaron 5 pruebas.
+- **Resultado medido (dos corridas del caso 4601):** en las dos el respaldo propuesto fue un documento de acuerdo (el alcance, con la cita de `REP-COB-07`). En las dos el agente igual propuso retrabajo aunque había visto el antecedente 4490: la regla garantiza que el respaldo sea válido, no que la decisión sea la correcta. Esa decisión queda para la persona que aprueba.
 
 ## Errores del asistente detectados y corregidos
 
