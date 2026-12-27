@@ -70,3 +70,11 @@ def test_recurso_de_solo_lectura_con_los_tickets_sin_clasificar():
     contenido = asyncio.run(mcp.read_resource("tickets://sin-clasificar"))
     numeros = {t["numero"] for t in json.loads(list(contenido)[0].content)}
     assert numeros == {4601, 4602, 4603, 4604}
+
+
+def test_las_descripciones_llevan_a_revisar_antecedentes_antes_de_clasificar():
+    herramientas = {h.name: " ".join(h.description.split()) for h in asyncio.run(mcp.list_tools())}
+    escritura = herramientas["registrar_clasificacion"]
+    assert "historial" in escritura and 'listar_tickets(estado="cerrado")' in escritura and "NO la uses" in escritura
+    assert "antecedente" in herramientas["listar_tickets"]
+    assert "historial de tickets" in herramientas["consultar_ticket"]

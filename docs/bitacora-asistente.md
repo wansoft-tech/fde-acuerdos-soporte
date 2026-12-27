@@ -9,8 +9,9 @@ El servidor MCP, el agente y las pruebas se construyeron con Claude Code como as
 - **Qué devolvió y qué usé:** el sistema simulado (`src/sistema/tickets.py`), el servidor MCP con `consultar_ticket`, `listar_tickets` y `registrar_clasificacion` (`src/mcp_servidor/servidor.py`), el script cliente, el grafo y las pruebas. Lo usé completo después de correr el cliente MCP y las 5 conversaciones.
 
 ### Prompt 2
-- **Qué pedí:** _(pendiente)_
-- **Qué devolvió y qué usé:**
+- **Qué pedí:** "Revisá las descripciones de las herramientas del servidor MCP y mejoralas para que el modelo no clasifique sin revisar el historial de tickets parecidos." Venía de la conversación retomada del ticket 4601: el agente propuso retrabajo aunque en el historial había un caso igual (4490) que había sido un filtro mal puesto.
+- **Qué devolvió y qué usé:** descripciones nuevas en `src/mcp_servidor/servidor.py`. `registrar_clasificacion` pide, antes de escribir y en orden, consultar el ticket, buscar el acuerdo y buscar antecedentes (historial de tickets y `listar_tickets(estado="cerrado")`), y no registrar si un caso parecido se resolvió sin cambios en el sistema. `consultar_ticket` aclara que no trae antecedentes y dónde buscarlos; `listar_tickets` explica que los cerrados sirven de antecedente. Se agregó una prueba que verifica esas indicaciones.
+- **Resultado medido (dos corridas del caso 4601):** en las dos el agente revisó los tickets cerrados y el historial, y encontró el 4490 (antes no lo hacía). En una no registró nada y explicó el antecedente; en la otra igual propuso retrabajo usando el texto del 4490 como cita, y quedó frenado en la aprobación humana. La descripción mejora el proceso, pero no garantiza la decisión.
 
 ### Prompt 3
 - **Qué pedí:** _(pendiente)_

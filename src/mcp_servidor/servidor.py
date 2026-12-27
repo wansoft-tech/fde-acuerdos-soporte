@@ -27,9 +27,11 @@ ESCRITURA = ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotent
 def consultar_ticket(
     numero: int = Field(description="Número del ticket, por ejemplo 4601.", ge=1000, le=99999),
 ) -> dict:
-    """Devuelve un ticket de soporte de LAQ con su estado, su clasificación actual (sin_clasificar,
-    retrabajo o cambio_alcance), el documento y la cita que la respaldan, las horas cargadas y el
-    historial de cambios de clasificación. Usala cuando la consulta nombra un ticket por su número.
+    """Devuelve un ticket de soporte de LAQ con su descripción, su estado, su clasificación actual
+    (sin_clasificar, retrabajo o cambio_alcance), el documento y la cita que la respaldan, las horas
+    cargadas y los cambios de clasificación de ESE ticket. Usala cuando la consulta nombra un ticket por
+    su número. No trae los antecedentes de casos parecidos: para eso buscá el tema en el historial de
+    tickets con buscar_documentos y mirá los tickets cerrados con listar_tickets(estado="cerrado").
     Si el ticket no existe, devuelve {"encontrado": false}."""
     ticket = tickets.consultar_ticket(numero)
     return {"encontrado": False, "numero": numero} if ticket is None else {"encontrado": True, **ticket}
@@ -41,7 +43,9 @@ def listar_tickets(
         default="abierto", description="Filtra por estado. 'todos' devuelve todos los tickets."),
 ) -> list[dict]:
     """Lista los tickets de soporte de LAQ con número, título, estado y clasificación. Usala para
-    saber qué tickets hay o cuáles faltan clasificar; para ver el detalle de uno, usá consultar_ticket."""
+    saber qué tickets hay o cuáles faltan clasificar. Con estado="cerrado" sirve de antecedente: muestra
+    cómo se clasificaron casos anteriores, y conviene mirarla antes de clasificar uno nuevo parecido.
+    Para ver el detalle de un ticket, usá consultar_ticket."""
     return tickets.listar_tickets(estado)
 
 
@@ -60,8 +64,18 @@ def registrar_clasificacion(
 ) -> dict:
     """ESCRITURA en el sistema del cliente. Registra la clasificación de un ticket abierto como retrabajo
     o cambio de alcance, con el documento y la cita que la respaldan, y deja el cambio en el historial
-    (quién y cuándo). Solo se ejecuta después de que un consultor lo apruebe. No sirve para tickets
-    cerrados. Antes de usarla, buscá la evidencia con buscar_documentos."""
+    (quién y cuándo). Solo se ejecuta después de que un consultor lo apruebe. No sirve para tickets cerrados.
+
+    Antes de usarla, en este orden:
+    1. consultar_ticket, para leer qué pide el ticket.
+    2. buscar_documentos con el tema del ticket, para encontrar el acuerdo (alcance, acta, catálogo).
+    3. Antecedentes: buscar_documentos con el tema y la palabra "historial", y listar_tickets(estado="cerrado"),
+       para ver si un caso parecido ya pasó y cómo se resolvió.
+
+    Si un caso parecido se resolvió sin cambios en el sistema (un filtro mal puesto, un error de uso, una regla
+    que funcionaba bien), NO la uses: respondé con ese antecedente y sugerí revisarlo con el cliente antes de
+    clasificar. Si hay un antecedente parecido que sí fue retrabajo o cambio de alcance, nombralo en la
+    respuesta."""
     try:
         ticket = tickets.registrar_clasificacion(numero, clasificacion, documento_respaldo, cita_respaldo, aprobado_por)
     except tickets.OperacionInvalida as exc:
